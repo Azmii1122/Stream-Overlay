@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — TikTok Live Studio Vertical Overlay (1080x1920)</title>
+  <title>NAPIS DEL REY — Full Screen Camera Overlay (1280x720)</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -21,8 +21,8 @@
     }
 
     html, body {
-      width: 1080px;
-      height: 1920px;
+      width: 1280px;
+      height: 720px;
       overflow: hidden;
       background: transparent;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -32,15 +32,16 @@
     }
 
     /* Mode Test Background Hitam */
-    body.preview-dark {
+    html.preview-dark,
+    html.preview-dark body {
       background: #000000;
     }
 
     /* Tombol Toggle Preview (Otomatis hilang saat idle di mode Transparan / OBS) */
     .test-controls {
       position: fixed;
-      top: 20px;
-      left: 20px;
+      top: 28px;
+      left: 34px;
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -76,24 +77,19 @@
       color: var(--black);
     }
 
-    /* Safe Zone Container (Avoids TikTok Top 15% & Bottom 30% UI) */
+    /* Full-Screen 16:9 (1280x720) Camera Stage with Safe Outer Glow Clearance */
     .overlay-stage {
       position: absolute;
-      top: 290px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 920px;
-      height: 780px;
+      inset: 14px 18px;
       pointer-events: none;
     }
 
-    /* Floating Main Camera Frame */
+    /* Steady Full-Screen Camera Frame */
     .main-frame-wrapper {
       position: relative;
-      width: 920px;
-      height: 780px;
+      width: 100%;
+      height: 100%;
       background: transparent;
-      animation: floatFrame 6.5s ease-in-out infinite;
     }
 
     /* Double-Layered Neon Cyan Border (Strictly Transparent Interior) */
@@ -104,8 +100,8 @@
       border: 4px solid var(--cyan);
       background: transparent;
       box-shadow:
-        0 0 14px var(--cyan),
-        0 0 32px rgba(121, 229, 249, 0.45),
+        0 0 12px var(--cyan),
+        0 0 26px rgba(121, 229, 249, 0.45),
         inset 0 0 18px rgba(121, 229, 249, 0.32);
       z-index: 4;
     }
@@ -124,13 +120,13 @@
     /* Top-Right Animated Light Beam */
     .top-right-beam {
       position: absolute;
-      top: -10px;
-      right: 48px;
-      width: 230px;
+      top: -6px;
+      right: 54px;
+      width: 240px;
       height: 4px;
       background: linear-gradient(90deg, transparent 0%, var(--ice) 45%, var(--white) 80%, var(--cyan) 100%);
       border-radius: 4px;
-      box-shadow: 0 0 12px var(--cyan), 0 0 22px var(--ice);
+      box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--ice);
       animation: beamPulse 3.4s ease-in-out infinite;
       z-index: 6;
     }
@@ -139,9 +135,9 @@
     .hanging-ornaments {
       position: absolute;
       top: 2px;
-      right: 68px;
+      right: 64px;
       width: 114px;
-      height: 155px;
+      height: 132px;
       z-index: 5;
       pointer-events: none;
     }
@@ -168,49 +164,48 @@
       box-shadow: 0 0 10px var(--cyan), 0 0 16px var(--gold);
     }
 
-    .s1 { left: 12px; height: 112px; animation: sway 4.2s ease-in-out infinite; }
-    .s2 { left: 56px; height: 78px;  animation: sway 3.6s ease-in-out infinite reverse; }
-    .s3 { left: 94px; height: 128px; animation: sway 4.9s ease-in-out infinite; }
+    .s1 { left: 12px; height: 96px;  animation: sway 4.2s ease-in-out infinite; }
+    .s2 { left: 56px; height: 68px;  animation: sway 3.6s ease-in-out infinite reverse; }
+    .s3 { left: 94px; height: 112px; animation: sway 4.9s ease-in-out infinite; }
 
     /* Top-Right Rotating Multi-Lobed Emblem Crest */
     .top-right-crest {
       position: absolute;
-      top: -28px;
-      right: -24px;
-      width: 82px;
-      height: 82px;
+      top: -13px;
+      right: -15px;
+      width: 68px;
+      height: 68px;
       z-index: 14;
-      filter: drop-shadow(0 0 12px var(--cyan)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
       animation: slowSpin 20s linear infinite;
     }
 
     /* Top-Left Curved Light Flourish */
     .top-left-flourish {
       position: absolute;
-      top: -14px;
-      left: -14px;
-      width: 250px;
-      height: 200px;
+      top: -12px;
+      left: -12px;
+      width: 225px;
+      height: 180px;
       z-index: 12;
       pointer-events: none;
       filter: drop-shadow(0 0 10px var(--cyan));
     }
 
     /* ================= INTEGRATED INNER LOWER DECK ================= */
-    /* Strictly inside the bottom edge of the frame (~18px above inner bottom border, ~85% width) */
     .inner-lower-deck {
       position: absolute;
-      bottom: 18px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 782px;
-      height: 112px;
+      width: 780px;
+      height: 96px;
       z-index: 8;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       pointer-events: none;
     }
 
@@ -238,8 +233,8 @@
       z-index: 4;
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 8px 28px 8px 14px;
+      gap: 16px;
+      padding: 7px 26px 7px 12px;
       background: rgba(0, 0, 0, 0.78);
       border: 1.5px solid rgba(193, 252, 246, 0.55);
       border-radius: 999px;
@@ -248,26 +243,26 @@
         0 0 18px rgba(121, 229, 249, 0.35),
         inset 0 0 12px rgba(121, 229, 249, 0.18);
       backdrop-filter: blur(8px);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .live-badge {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
+      gap: 7px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 2px;
       color: var(--black);
       background: linear-gradient(135deg, var(--cyan) 0%, var(--ice) 100%);
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       box-shadow: 0 0 14px var(--cyan);
     }
 
     .live-dot {
-      width: 8px;
-      height: 8px;
+      width: 7.5px;
+      height: 7.5px;
       border-radius: 50%;
       background: var(--black);
       animation: pulseDot 1.4s ease-in-out infinite;
@@ -275,7 +270,7 @@
 
     .streamer-name {
       font-family: 'Cinzel', serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: 3px;
       color: var(--white);
@@ -287,13 +282,13 @@
 
     .streamer-divider {
       width: 1.5px;
-      height: 18px;
+      height: 17px;
       background: linear-gradient(180deg, transparent, var(--ice), transparent);
       opacity: 0.65;
     }
 
     .streamer-tag {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 1.5px;
@@ -305,8 +300,8 @@
     .inner-wireframe {
       position: relative;
       z-index: 4;
-      width: 520px;
-      height: 12px;
+      width: 490px;
+      height: 11px;
       border-bottom: 2px solid var(--white);
       border-left: 2px solid var(--white);
       border-right: 2px solid var(--white);
@@ -331,36 +326,35 @@
 
     .center-star {
       position: absolute;
-      bottom: -11px;
+      bottom: -10.5px;
       left: 50%;
       transform: translateX(-50%);
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       fill: var(--white);
       filter: drop-shadow(0 0 8px var(--gold)) drop-shadow(0 0 14px var(--cyan));
       animation: starTwinkle 2.6s ease-in-out infinite;
     }
 
     /* ================= UPGRADED BOTANICAL FLORAL CLUSTERS ================= */
-    /* Symmetrically anchored on bottom-left & bottom-right corners */
     .floral-cluster {
       position: absolute;
-      bottom: 0;
-      width: 255px;
-      height: 235px;
+      bottom: -2px;
+      width: 220px;
+      height: 202px;
       z-index: 15;
       pointer-events: none;
       filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(121, 229, 249, 0.28));
     }
 
     .floral-left {
-      left: -24px;
+      left: -16px;
       transform-origin: 78% 94%;
       animation: breezeLeft 5.2s ease-in-out infinite;
     }
 
     .floral-right {
-      right: -24px;
+      right: -16px;
       transform-origin: 22% 94%;
       animation: breezeRight 5.6s ease-in-out infinite;
     }
@@ -711,7 +705,7 @@
     let idleTimer = null;
 
     function updateToggleLabel() {
-      const isDark = document.body.classList.contains('preview-dark');
+      const isDark = document.documentElement.classList.contains('preview-dark');
       btnToggleBg.textContent = isDark
         ? 'BG: Hitam → Transparan (B)'
         : 'BG: Transparan → Hitam (B)';
@@ -720,7 +714,7 @@
     function scheduleAutoHide() {
       clearTimeout(idleTimer);
       // Jika sedang mode transparan (siap live), sembunyikan tombol otomatis setelah 3.5 detik tanpa gerakan mouse
-      if (!document.body.classList.contains('preview-dark') && !forceHidden) {
+      if (!document.documentElement.classList.contains('preview-dark') && !forceHidden) {
         idleTimer = setTimeout(() => {
           controlsEl.classList.add('idle-hidden');
         }, 3500);
@@ -728,7 +722,7 @@
     }
 
     function toggleBg() {
-      document.body.classList.toggle('preview-dark');
+      document.documentElement.classList.toggle('preview-dark');
       controlsEl.classList.remove('idle-hidden');
       updateToggleLabel();
       scheduleAutoHide();

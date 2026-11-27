@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tako Overlay - Pond Media Share Full Width (Safe Overflow)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: transparent;
+      overflow: hidden;
+      width: 100%;
+      padding: 4px 4px 0 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .mediashare-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 16px;
+      animation: gentle-bob 5s ease-in-out infinite;
+    }
+
+    .pond-bar {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #9beeff 0%, #5cd6ff 60%, #3ec4f0 100%);
+      border: 3.5px solid #ffffff;
+      border-radius: 24px;
+      padding: 13px 26px 22px 26px;
+      box-shadow:
+        0 8px 22px rgba(15, 61, 76, 0.26),
+        inset 0 4px 12px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+
+    .water-ripple {
+      position: absolute;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: ripple-pulse 5s ease-in-out infinite;
+    }
+
+    .wr1 { width: 280px; height: 70px; top: -20px; left: 8%; }
+    .wr2 { width: 260px; height: 65px; bottom: -22px; right: 8%; animation-delay: 2.2s; }
+
+    .koi-bar-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .koi-bar-1 {
+      position: absolute;
+      width: 72px;
+      bottom: 8px;
+      left: -80px;
+      opacity: 0.8;
+      animation: bar-swim-lr 16s linear infinite;
+    }
+
+    .koi-bar-2 {
+      position: absolute;
+      width: 62px;
+      top: 8px;
+      right: -70px;
+      opacity: 0.76;
+      animation: bar-swim-rl 18s linear infinite 5s;
+    }
+
+    .koi-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .koi-tail {
+      transform-origin: 28px 25px;
+      animation: tail-wag 0.55s ease-in-out infinite alternate;
+    }
+
+    .koi-fin-l {
+      transform-origin: 66px 16px;
+      animation: fin-paddle 1.1s ease-in-out infinite alternate;
+    }
+
+    .koi-fin-r {
+      transform-origin: 66px 34px;
+      animation: fin-paddle 1.1s ease-in-out infinite alternate-reverse;
+    }
+
+    .corner-lily {
+      position: absolute;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .cl-left {
+      top: -4px;
+      left: -4px;
+      width: 54px;
+      height: 54px;
+      animation: sway-leaf 4.5s ease-in-out infinite;
+    }
+
+    .cl-right {
+      top: -4px;
+      right: -4px;
+      width: 50px;
+      height: 50px;
+      animation: sway-leaf 5s ease-in-out infinite reverse;
+    }
+
+    /* HEADER INFO DONATUR & DURASI (Dilengkapi pembatas nama 1 baris) */
+    .info-row {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      margin-bottom: 6px;
+      padding: 0 28px;
+    }
+
+    .gifter-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      max-width: 75%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow:
+        -1.8px -1.8px 0 #134e5e,
+         1.8px -1.8px 0 #134e5e,
+        -1.8px  1.8px 0 #134e5e,
+         1.8px  1.8px 0 #134e5e,
+         0px  3px 8px rgba(19, 78, 94, 0.3);
+    }
+
+    .duration-tag {
+      background: rgba(19, 78, 94, 0.82);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* PESAN MEDIA SHARE (Maksimal 2 baris agar panel bawah tetap ringkas) */
+    .message-container {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 13px;
+      padding: 6px 18px;
+      width: 94%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .message-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0e3b49;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .pill-anchor {
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+    }
+
+    .amount-pill {
+      background: linear-gradient(180deg, #ff8ba7 0%, #f5648a 100%);
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 4px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 5px 12px rgba(19, 78, 94, 0.28);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .amount-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(138, 28, 60, 0.4);
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes bar-swim-lr {
+      0% { transform: translateX(0vw) translateY(0px) rotate(-2deg); }
+      50% { transform: translateX(55vw) translateY(-5px) rotate(2deg); }
+      100% { transform: translateX(115vw) translateY(0px) rotate(-1deg); }
+    }
+
+    @keyframes bar-swim-rl {
+      0% { transform: translateX(0vw) translateY(0px) scaleX(-1) rotate(-2deg); }
+      50% { transform: translateX(-55vw) translateY(5px) scaleX(-1) rotate(2deg); }
+      100% { transform: translateX(-115vw) translateY(0px) scaleX(-1) rotate(-1deg); }
+    }
+
+    @keyframes tail-wag {
+      0% { transform: rotate(-11deg); }
+      100% { transform: rotate(11deg); }
+    }
+
+    @keyframes fin-paddle {
+      0% { transform: rotate(-8deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    @keyframes sway-leaf {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    @keyframes ripple-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.04); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mediashare-wrapper">
+    <svg class="corner-lily cl-left" viewBox="0 0 100 100">
+      <circle cx="48" cy="50" r="38" fill="#46a832" stroke="#ffffff" stroke-width="3.5"/>
+      <polygon points="48,50 85,35 85,62" fill="#8ce6ff"/>
+      <g transform="translate(42, 46) scale(0.85)">
+        <ellipse cx="0" cy="-12" rx="6" ry="12" fill="#ff85a2"/>
+        <ellipse cx="11" cy="-4" rx="6" ry="12" transform="rotate(72)" fill="#ffffff"/>
+        <ellipse cx="7" cy="10" rx="6" ry="12" transform="rotate(144)" fill="#ff85a2"/>
+        <ellipse cx="-7" cy="10" rx="6" ry="12" transform="rotate(216)" fill="#ffffff"/>
+        <ellipse cx="-11" cy="-4" rx="6" ry="12" transform="rotate(288)" fill="#ff85a2"/>
+        <circle cx="0" cy="0" r="5" fill="#ffd166"/>
+      </g>
+    </svg>
+
+    <svg class="corner-lily cl-right" viewBox="0 0 100 100">
+      <circle cx="52" cy="50" r="36" fill="#237a2b" stroke="#ffffff" stroke-width="3.5"/>
+      <polygon points="52,50 16,36 16,60" fill="#8ce6ff"/>
+      <circle cx="58" cy="42" r="9" fill="#ffb3c6" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="58" cy="42" r="3.5" fill="#ffd166"/>
+    </svg>
+
+    <div class="pond-bar">
+      <div class="water-ripple wr1"></div>
+      <div class="water-ripple wr2"></div>
+
+      <div class="koi-bar-layer">
+        <div class="koi-bar-1">
+<svg class="koi-svg" viewBox="0 0 120 50" fill="none">
+  <ellipse cx="62" cy="28" rx="34" ry="11" fill="rgba(14, 79, 102, 0.16)"/>
+  <path class="koi-fin-l" d="M68 16 C62 6, 50 6, 48 15 C54 16, 62 17, 68 16 Z" fill="#ff9f68"/>
+  <path class="koi-fin-r" d="M68 34 C62 44, 50 44, 48 35 C54 34, 62 33, 68 34 Z" fill="#ff9f68"/>
+  <g class="koi-tail">
+    <path d="M28 25 C16 14, 4 12, 2 18 C6 23, 6 27, 2 32 C4 38, 16 36, 28 25 Z" fill="#ff8c5a" opacity="0.9"/>
+    <path d="M26 25 C17 18, 9 17, 7 21 C10 24, 10 26, 7 29 C9 33, 17 32, 26 25 Z" fill="#fff5f0" opacity="0.75"/>
+  </g>
+  <path d="M104 25 C104 16, 86 11, 66 12 C48 13, 34 19, 26 25 C34 31, 48 37, 66 38 C86 39, 104 34, 104 25 Z" fill="#fffaf5"/>
+  <path d="M96 21 C90 15, 78 14, 72 19 C68 23, 73 29, 82 28 C90 27, 97 24, 96 21 Z" fill="#ff6b3d"/>
+  <path d="M62 14 C54 14, 45 18, 43 24 C42 29, 49 33, 57 31 C64 29, 67 19, 62 14 Z" fill="#ff6b3d"/>
+  <ellipse cx="99" cy="25" rx="3.5" ry="3" fill="#ff6b3d"/>
+  <path d="M74 25 C62 23, 48 23, 36 25" stroke="#ffd2c2" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="96" cy="18.5" r="2" fill="#134e5e"/>
+  <circle cx="96" cy="31.5" r="2" fill="#134e5e"/>
+</svg>
+</div>
+        <div class="koi-bar-2">
+<svg class="koi-svg" viewBox="0 0 120 50" fill="none">
+  <ellipse cx="62" cy="28" rx="32" ry="10" fill="rgba(14, 79, 102, 0.15)"/>
+  <path class="koi-fin-l" d="M68 16 C62 7, 51 7, 49 15 C55 16, 62 17, 68 16 Z" fill="#ffb3c6"/>
+  <path class="koi-fin-r" d="M68 34 C62 43, 51 43, 49 35 C55 34, 62 33, 68 34 Z" fill="#ffb3c6"/>
+  <g class="koi-tail">
+    <path d="M28 25 C16 14, 4 12, 2 18 C6 23, 6 27, 2 32 C4 38, 16 36, 28 25 Z" fill="#ff85a2" opacity="0.9"/>
+    <path d="M26 25 C17 18, 9 17, 7 21 C10 24, 10 26, 7 29 C9 33, 17 32, 26 25 Z" fill="#ffffff" opacity="0.8"/>
+  </g>
+  <path d="M104 25 C104 16, 86 11, 66 12 C48 13, 34 19, 26 25 C34 31, 48 37, 66 38 C86 39, 104 34, 104 25 Z" fill="#ffffff"/>
+  <path d="M94 20 C87 14, 75 15, 70 21 C67 26, 74 31, 83 29 C91 27, 96 23, 94 20 Z" fill="#ff7597"/>
+  <path d="M60 15 C51 15, 43 20, 42 25 C41 30, 49 34, 56 31 C63 28, 65 18, 60 15 Z" fill="#ff8fab"/>
+  <path d="M74 25 C62 23, 48 23, 36 25" stroke="#ffc2d1" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="96" cy="18.5" r="1.9" fill="#134e5e"/>
+  <circle cx="96" cy="31.5" r="1.9" fill="#134e5e"/>
+</svg>
+</div>
+      </div>
+
+      <div class="info-row">
+        <span class="gifter-name">{{gifterName}}</span>
+        <span class="duration-tag">▶ {{mediaDuration}}s</span>
+      </div>
+
+      <div class="message-container">
+        <p class="message-text">{{message}}</p>
+      </div>
+    </div>
+
+    <div class="pill-anchor">
+      <div class="amount-pill">
+        <span class="dot"></span>
+        <span class="amount-value">{{formattedAmount}}</span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

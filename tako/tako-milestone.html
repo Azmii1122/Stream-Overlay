@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAPIS DEL REY — Tako Milestone Overlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cyan: #79e5f9;
+      --ice: #c1fcf6;
+      --gold: #fedb9f;
+      --white: #f9f9f9;
+      --black: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .milestone-wrapper {
+      position: relative;
+      width: 94%;
+      max-width: 580px;
+      padding: 14px 10px 22px 10px;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Top-Right Animated Light Beam */
+    .top-right-beam {
+      position: absolute;
+      top: 7px;
+      right: 48px;
+      width: 165px;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent 0%, var(--ice) 45%, var(--white) 80%, var(--cyan) 100%);
+      border-radius: 4px;
+      box-shadow: 0 0 12px var(--cyan), 0 0 18px var(--ice);
+      animation: beamPulse 3.2s ease-in-out infinite;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Top-Left Curved Light Flourish + 4-Point Gold Star */
+    .top-left-flourish {
+      position: absolute;
+      top: 6px;
+      left: 2px;
+      width: 132px;
+      height: 92px;
+      z-index: 16;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px var(--cyan));
+    }
+
+    /* Dark-Glass Milestone Card */
+    .milestone-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(5, 18, 24, 0.92) 100%);
+      border: 3px solid var(--cyan);
+      border-radius: 16px;
+      padding: 22px 26px 22px 26px;
+      box-shadow:
+        0 0 14px rgba(121, 229, 249, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.78),
+        inset 0 0 16px rgba(193, 252, 246, 0.22);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      z-index: 6;
+    }
+
+    /* Inner Hairline Border */
+    .milestone-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 11px;
+      border: 1px solid rgba(193, 252, 246, 0.55);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle Layered Translucent Cloud Silhouettes */
+    .card-clouds {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Header Row: Title & Percentage Badge */
+    .milestone-header {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding-left: 16px;
+      padding-right: 12px;
+    }
+
+    .milestone-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-shadow:
+        0 0 10px var(--cyan),
+        0 0 18px rgba(121, 229, 249, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .percentage-pill {
+      background: var(--cyan);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 14px rgba(121, 229, 249, 0.7);
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar Track */
+    .progress-track {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      height: 26px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 2px solid var(--ice);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.85),
+        0 0 10px rgba(193, 252, 246, 0.25);
+    }
+
+    /* Progress Fill (#progressBar) */
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      min-width: 22px;
+      max-width: 100%;
+      background: linear-gradient(90deg, #79e5f9 0%, #c1fcf6 55%, #fedb9f 100%);
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(121, 229, 249, 0.75);
+      overflow: hidden;
+    }
+
+    /* Animated Light Shimmer Sweep */
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(249, 249, 249, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: water-shimmer 2.3s linear infinite;
+    }
+
+    /* Footer Amounts Capsules */
+    .milestone-amounts {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 10px;
+    }
+
+    .amount-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(193, 252, 246, 0.42);
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      max-width: 48%;
+      overflow: hidden;
+    }
+
+    .amount-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ice);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .amount-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .amount-val.target {
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(254, 219, 159, 0.45);
+    }
+
+    /* External Bottom Wireframe Underline + Central Twinkling Star */
+    .bottom-wireframe {
+      position: absolute;
+      bottom: 10px;
+      left: 36px;
+      right: 36px;
+      height: 18px;
+      border-left: 1.5px solid var(--white);
+      border-right: 1.5px solid var(--white);
+      border-bottom: 1.5px solid var(--white);
+      border-radius: 0 0 12px 12px;
+      filter: drop-shadow(0 0 6px var(--cyan));
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .bottom-wireframe::before,
+    .bottom-wireframe::after {
+      content: "";
+      position: absolute;
+      top: -3.5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .bottom-wireframe::before { left: -3.5px; }
+    .bottom-wireframe::after  { right: -3.5px; }
+
+    .center-star {
+      position: absolute;
+      bottom: -9.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 19px;
+      height: 19px;
+      fill: var(--white);
+      filter: drop-shadow(0 0 8px var(--gold)) drop-shadow(0 0 12px var(--cyan));
+      animation: starTwinkle 2.5s ease-in-out infinite;
+    }
+
+    /* Corner Botanical Floral Clusters (Bottom-Left & Top-Right) */
+    .floral-cluster {
+      position: absolute;
+      width: 118px;
+      height: 108px;
+      z-index: 17;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 8px rgba(121, 229, 249, 0.25));
+    }
+
+    .floral-left {
+      bottom: 6px;
+      left: -8px;
+      transform-origin: 75% 90%;
+      animation: breezeLeft 5.2s ease-in-out infinite;
+    }
+
+    .floral-right {
+      top: -4px;
+      right: -8px;
+      transform-origin: 25% 15%;
+      animation: breezeRight 5.6s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.45; width: 125px; }
+      50% { opacity: 1; width: 185px; }
+    }
+
+    @keyframes water-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes breezeLeft {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(2.4deg) scale(1.02); }
+    }
+
+    @keyframes breezeRight {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-2.4deg) scale(1.02); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.88; }
+      50% { transform: translateX(-50%) scale(1.25); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Botanical SVG Definitions -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <radialGradient id="petalGradPrimary" cx="50%" cy="85%" r="85%">
+        <stop offset="0%" stop-color="#79e5f9" />
+        <stop offset="42%" stop-color="#c1fcf6" />
+        <stop offset="100%" stop-color="#f9f9f9" />
+      </radialGradient>
+
+      <radialGradient id="petalGradCyan" cx="50%" cy="85%" r="85%">
+        <stop offset="0%" stop-color="#2a7d91" />
+        <stop offset="45%" stop-color="#79e5f9" />
+        <stop offset="100%" stop-color="#c1fcf6" />
+      </radialGradient>
+
+      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fedb9f" stop-opacity="0.95" />
+        <stop offset="65%" stop-color="#79e5f9" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
+      </radialGradient>
+
+      <g id="contoured-petal">
+        <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
+              fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
+        <path d="M 0,-4 L 0,-23 M 0,-13 L -3.2,-19 M 0,-15 L 3.2,-21"
+              stroke="#f9f9f9" stroke-width="0.9" stroke-linecap="round" opacity="0.85" />
+      </g>
+
+      <g id="contoured-petal-alt">
+        <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
+              fill="url(#petalGradCyan)" stroke="#f9f9f9" stroke-width="1" />
+        <path d="M 0,-4 L 0,-22" stroke="#f9f9f9" stroke-width="0.9" stroke-linecap="round" opacity="0.75" />
+      </g>
+
+      <g id="blossom-primary">
+        <circle cx="0" cy="0" r="26" fill="url(#coreGlow)" />
+        <use href="#contoured-petal" transform="rotate(0)" />
+        <use href="#contoured-petal" transform="rotate(72)" />
+        <use href="#contoured-petal" transform="rotate(144)" />
+        <use href="#contoured-petal" transform="rotate(216)" />
+        <use href="#contoured-petal" transform="rotate(288)" />
+        <g stroke="#fedb9f" stroke-width="1.25" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-10.5" />
+          <line x1="0" y1="0" x2="8.5" y2="-6.5" />
+          <line x1="0" y1="0" x2="9.5" y2="3.5" />
+          <line x1="0" y1="0" x2="5" y2="9" />
+          <line x1="0" y1="0" x2="-5" y2="9" />
+          <line x1="0" y1="0" x2="-9.5" y2="3.5" />
+          <line x1="0" y1="0" x2="-8.5" y2="-6.5" />
+        </g>
+        <g fill="#fedb9f">
+          <circle cx="0" cy="-11" r="2" />
+          <circle cx="9" cy="-7" r="1.9" />
+          <circle cx="10" cy="3.8" r="1.9" />
+          <circle cx="5.3" cy="9.5" r="1.9" />
+          <circle cx="-5.3" cy="9.5" r="1.9" />
+          <circle cx="-10" cy="3.8" r="1.9" />
+          <circle cx="-9" cy="-7" r="2" />
+        </g>
+        <circle cx="0" cy="0" r="4.2" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
+      </g>
+
+      <g id="blossom-ice">
+        <circle cx="0" cy="0" r="24" fill="url(#coreGlow)" />
+        <use href="#contoured-petal-alt" transform="rotate(18)" />
+        <use href="#contoured-petal" transform="rotate(90)" />
+        <use href="#contoured-petal-alt" transform="rotate(162)" />
+        <use href="#contoured-petal" transform="rotate(234)" />
+        <use href="#contoured-petal-alt" transform="rotate(306)" />
+        <g stroke="#fedb9f" stroke-width="1.2" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-9.5" />
+          <line x1="0" y1="0" x2="8.5" y2="-3.5" />
+          <line x1="0" y1="0" x2="5.5" y2="8" />
+          <line x1="0" y1="0" x2="-5.5" y2="8" />
+          <line x1="0" y1="0" x2="-8.5" y2="-3.5" />
+        </g>
+        <circle cx="0" cy="0" r="3.8" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
+      </g>
+
+      <g id="floral-bud">
+        <path d="M 0,0 C -6,-5 -7,-15 0,-21 C 7,-15 6,-5 0,0 Z"
+              fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
+        <path d="M -5,1 C -2,-2 2,-2 5,1 L 0,5 Z" fill="#08161b" stroke="#79e5f9" stroke-width="0.9" />
+      </g>
+    </defs>
+  </svg>
+
+  <div class="milestone-wrapper">
+    <!-- Top-Right Animated Light Beam -->
+    <div class="top-right-beam"></div>
+
+    <!-- Top-Left Curved Light Flourish + 4-Point Gold Star -->
+    <svg class="top-left-flourish" viewBox="0 0 155 105">
+      <path d="M 10,90 C 10,46 10,18 10,13 C 10,10 13,10 17,10 L 126,10 C 98,18 62,15 37,17 C 20,18 17,32 15,56 C 14,72 16,82 10,90 Z"
+            fill="#f9f9f9" />
+      <path d="M 15,46 A 30,30 0 0 0 45,15"
+            fill="none" stroke="#fedb9f" stroke-width="1.8" stroke-linecap="round" />
+      <polygon points="33,29 35.6,35.8 42.5,38.5 35.6,41.2 33,48 30.4,41.2 23.5,38.5 30.4,35.8"
+               fill="#fedb9f" />
+    </svg>
+
+    <!-- Main Dark-Glass Milestone Card -->
+    <div class="milestone-card">
+      <!-- Translucent Bottom Cloud Silhouettes -->
+      <svg class="card-clouds" viewBox="0 0 580 54" preserveAspectRatio="none">
+        <path d="M 0,38 Q 145,22 290,40 T 580,34 L 580,54 L 0,54 Z"
+              fill="rgba(121, 229, 249, 0.1)" />
+        <path d="M 22,54 C 22,28 54,20 80,32 C 98,16 138,18 152,37 C 172,35 186,44 186,54 Z"
+              fill="rgba(121, 229, 249, 0.16)" />
+        <path d="M 394,54 C 394,30 424,22 448,33 C 468,17 506,19 520,38 C 538,36 556,45 556,54 Z"
+              fill="rgba(254, 219, 159, 0.14)" />
+      </svg>
+
+      <!-- Title & Percentage Row -->
+      <div class="milestone-header">
+        <h2 class="milestone-title">{{title}}</h2>
+        <div class="percentage-pill" id="percentText">{{overallPercentage}}%</div>
+      </div>
+
+      <!-- Progress Track & Fill -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <!-- Collected & Target Amount Capsules -->
+      <div class="milestone-amounts">
+        <div class="amount-group">
+          <span class="amount-label">TERKUMPUL</span>
+          <span class="amount-val">{{formattedCurrentAmount}}</span>
+        </div>
+        <div class="amount-group">
+          <span class="amount-label">TARGET</span>
+          <span class="amount-val target">{{formattedTargetAmount}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Botanical Cluster -->
+    <svg class="floral-cluster floral-left" viewBox="0 0 290 265">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 218,244 C 166,214 112,174 36,118" stroke="#08161b" stroke-width="8.5" />
+        <path d="M 218,244 C 166,214 112,174 36,118" stroke="#79e5f9" stroke-width="1.8" opacity="0.65" />
+        <path d="M 178,214 C 146,166 120,120 88,76" stroke="#08161b" stroke-width="6.5" />
+        <path d="M 144,190 C 110,204 78,214 44,218" stroke="#08161b" stroke-width="5.5" />
+      </g>
+      <use href="#floral-bud" transform="translate(86, 74) rotate(-28) scale(0.95)" />
+      <use href="#floral-bud" transform="translate(34, 118) rotate(-55) scale(0.85)" />
+      <use href="#blossom-ice" transform="translate(110, 112) scale(0.78) rotate(15)" />
+      <use href="#blossom-primary" transform="translate(58, 140) scale(0.94) rotate(-12)" />
+      <use href="#blossom-ice" transform="translate(84, 206) scale(0.76) rotate(24)" />
+      <use href="#blossom-primary" transform="translate(172, 202) scale(0.84) rotate(-20)" />
+      <use href="#blossom-primary" transform="translate(120, 172) scale(1.1) rotate(8)" />
+    </svg>
+
+    <!-- Top-Right Botanical Cluster (Internally Oriented) -->
+    <svg class="floral-cluster floral-right" viewBox="0 0 290 265">
+      <g transform="translate(290, 265) scale(-1, -1)">
+        <g fill="none" stroke-linecap="round">
+          <path d="M 218,244 C 166,214 112,174 36,118" stroke="#08161b" stroke-width="8.5" />
+          <path d="M 218,244 C 166,214 112,174 36,118" stroke="#79e5f9" stroke-width="1.8" opacity="0.65" />
+          <path d="M 178,214 C 146,166 120,120 88,76" stroke="#08161b" stroke-width="6.5" />
+          <path d="M 144,190 C 110,204 78,214 44,218" stroke="#08161b" stroke-width="5.5" />
+        </g>
+        <use href="#floral-bud" transform="translate(86, 74) rotate(-28) scale(0.95)" />
+        <use href="#floral-bud" transform="translate(34, 118) rotate(-55) scale(0.85)" />
+        <use href="#blossom-ice" transform="translate(110, 112) scale(0.78) rotate(15)" />
+        <use href="#blossom-primary" transform="translate(58, 140) scale(0.94) rotate(-12)" />
+        <use href="#blossom-ice" transform="translate(84, 206) scale(0.76) rotate(24)" />
+        <use href="#blossom-primary" transform="translate(172, 202) scale(0.84) rotate(-20)" />
+        <use href="#blossom-primary" transform="translate(120, 172) scale(1.1) rotate(8)" />
+      </g>
+    </svg>
+
+    <!-- External Bottom Wireframe Underline + Twinkling 4-Point Star -->
+    <div class="bottom-wireframe">
+      <svg class="center-star" viewBox="0 0 24 24">
+        <polygon points="12,0 14.8,9.2 24,12 14.8,14.8 12,24 9.2,14.8 0,12 9.2,9.2" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rawPct = Number("{{overallPercentage}}") || 0;
+      const clampedPct = Math.max(0, Math.min(100, rawPct));
+      const bar = document.getElementById("progressBar");
+      if (bar) {
+        bar.style.width = clampedPct + "%";
+      }
+    })();
+  </script>
+
+</body>
+</html>
