@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAPIS DEL REY — TikTok Live Studio Vertical Overlay (1080x1920)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cyan: #79e5f9;
+      --ice: #c1fcf6;
+      --gold: #fedb9f;
+      --white: #f9f9f9;
+      --black: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      position: relative;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mode Test Background Hitam */
+    body.preview-dark {
+      background: #000000;
+    }
+
+    /* Tombol Toggle Preview (Otomatis hilang saat idle di mode Transparan / OBS) */
+    .test-controls {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1.5px solid var(--cyan);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 12px rgba(121, 229, 249, 0.35);
+      transition: opacity 0.35s ease;
+    }
+
+    .test-controls.idle-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .test-controls button {
+      background: #0d171b;
+      color: var(--white);
+      border: 1px solid rgba(121, 229, 249, 0.7);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .test-controls button:hover {
+      background: var(--cyan);
+      color: var(--black);
+    }
+
+    /* Safe Zone Container (Avoids TikTok Top 15% & Bottom 30% UI) */
+    .overlay-stage {
+      position: absolute;
+      top: 290px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 920px;
+      height: 780px;
+      pointer-events: none;
+    }
+
+    /* Floating Main Camera Frame */
+    .main-frame-wrapper {
+      position: relative;
+      width: 920px;
+      height: 780px;
+      background: transparent;
+      animation: floatFrame 6.5s ease-in-out infinite;
+    }
+
+    /* Double-Layered Neon Cyan Border (Strictly Transparent Interior) */
+    .neon-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 4px solid var(--cyan);
+      background: transparent;
+      box-shadow:
+        0 0 14px var(--cyan),
+        0 0 32px rgba(121, 229, 249, 0.45),
+        inset 0 0 18px rgba(121, 229, 249, 0.32);
+      z-index: 4;
+    }
+
+    .neon-frame::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ice);
+      opacity: 0.72;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    /* Top-Right Animated Light Beam */
+    .top-right-beam {
+      position: absolute;
+      top: -10px;
+      right: 48px;
+      width: 230px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, var(--ice) 45%, var(--white) 80%, var(--cyan) 100%);
+      border-radius: 4px;
+      box-shadow: 0 0 12px var(--cyan), 0 0 22px var(--ice);
+      animation: beamPulse 3.4s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    /* Top-Right Hanging Light Strings */
+    .hanging-ornaments {
+      position: absolute;
+      top: 2px;
+      right: 68px;
+      width: 114px;
+      height: 155px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .string {
+      position: absolute;
+      top: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--ice) 60%, var(--white) 100%);
+      box-shadow: 0 0 8px rgba(121, 229, 249, 0.65);
+      transform-origin: top center;
+    }
+
+    .string::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: -3.5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 10px var(--cyan), 0 0 16px var(--gold);
+    }
+
+    .s1 { left: 12px; height: 112px; animation: sway 4.2s ease-in-out infinite; }
+    .s2 { left: 56px; height: 78px;  animation: sway 3.6s ease-in-out infinite reverse; }
+    .s3 { left: 94px; height: 128px; animation: sway 4.9s ease-in-out infinite; }
+
+    /* Top-Right Rotating Multi-Lobed Emblem Crest */
+    .top-right-crest {
+      position: absolute;
+      top: -28px;
+      right: -24px;
+      width: 82px;
+      height: 82px;
+      z-index: 14;
+      filter: drop-shadow(0 0 12px var(--cyan)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      animation: slowSpin 20s linear infinite;
+    }
+
+    /* Top-Left Curved Light Flourish */
+    .top-left-flourish {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 250px;
+      height: 200px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px var(--cyan));
+    }
+
+    /* ================= INTEGRATED INNER LOWER DECK ================= */
+    /* Strictly inside the bottom edge of the frame (~18px above inner bottom border, ~85% width) */
+    .inner-lower-deck {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 782px;
+      height: 112px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+      pointer-events: none;
+    }
+
+    /* Translucent Cloud Waves Inside Bottom Edge */
+    .inner-clouds-container {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cloud-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Sleek Dark-Glass Nameplate Pill */
+    .streamer-nameplate {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 8px 28px 8px 14px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1.5px solid rgba(193, 252, 246, 0.55);
+      border-radius: 999px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(121, 229, 249, 0.35),
+        inset 0 0 12px rgba(121, 229, 249, 0.18);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--black);
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--ice) 100%);
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--black);
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+
+    .streamer-name {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-shadow:
+        0 0 10px var(--cyan),
+        0 0 20px rgba(121, 229, 249, 0.45);
+      white-space: nowrap;
+    }
+
+    .streamer-divider {
+      width: 1.5px;
+      height: 18px;
+      background: linear-gradient(180deg, transparent, var(--ice), transparent);
+      opacity: 0.65;
+    }
+
+    .streamer-tag {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(254, 219, 159, 0.55);
+      white-space: nowrap;
+    }
+
+    /* Inner Wireframe Underline + Endpoint Dots + Central Twinkling 4-Point Star */
+    .inner-wireframe {
+      position: relative;
+      z-index: 4;
+      width: 520px;
+      height: 12px;
+      border-bottom: 2px solid var(--white);
+      border-left: 2px solid var(--white);
+      border-right: 2px solid var(--white);
+      border-radius: 0 0 12px 12px;
+      filter: drop-shadow(0 0 6px var(--cyan));
+    }
+
+    .inner-wireframe::before,
+    .inner-wireframe::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .inner-wireframe::before { left: -4.5px; }
+    .inner-wireframe::after  { right: -4.5px; }
+
+    .center-star {
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      fill: var(--white);
+      filter: drop-shadow(0 0 8px var(--gold)) drop-shadow(0 0 14px var(--cyan));
+      animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+
+    /* ================= UPGRADED BOTANICAL FLORAL CLUSTERS ================= */
+    /* Symmetrically anchored on bottom-left & bottom-right corners */
+    .floral-cluster {
+      position: absolute;
+      bottom: 0;
+      width: 255px;
+      height: 235px;
+      z-index: 15;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(121, 229, 249, 0.28));
+    }
+
+    .floral-left {
+      left: -24px;
+      transform-origin: 78% 94%;
+      animation: breezeLeft 5.2s ease-in-out infinite;
+    }
+
+    .floral-right {
+      right: -24px;
+      transform-origin: 22% 94%;
+      animation: breezeRight 5.6s ease-in-out infinite;
+    }
+
+    /* ================= ANIMATION KEYFRAMES ================= */
+    @keyframes floatFrame {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.45; width: 185px; }
+      50% { opacity: 1; width: 255px; }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.4deg); }
+    }
+
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes breezeLeft {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(2.1deg) scale(1.018); }
+    }
+
+    @keyframes breezeRight {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-2.1deg) scale(1.018); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.72); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.88; }
+      50% { transform: translateX(-50%) scale(1.25); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Definitions for Detailed 5-Petal Botanical Blossoms -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Outer & Inner Petal Gradient -->
+      <linearGradient id="petalGradPrimary" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f9f9f9" />
+        <stop offset="62%" stop-color="#c1fcf6" />
+        <stop offset="100%" stop-color="#79e5f9" />
+      </linearGradient>
+
+      <linearGradient id="petalGradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c1fcf6" />
+        <stop offset="55%" stop-color="#79e5f9" />
+        <stop offset="100%" stop-color="#f9f9f9" />
+      </linearGradient>
+
+      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fedb9f" stop-opacity="0.95" />
+        <stop offset="65%" stop-color="#79e5f9" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Single Contoured Botanical Petal with Notched Tip & Central Vein -->
+      <g id="contoured-petal">
+        <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
+              fill="url(#petalGradPrimary)"
+              stroke="#79e5f9"
+              stroke-width="1" />
+        <path d="M 0,-3 C -6,-10 -8,-21 -4,-28 C -2,-30 0,-27 0,-25 C 0,-27 2,-30 4,-28 C 8,-21 6,-10 0,-3 Z"
+              fill="#c1fcf6"
+              opacity="0.55" />
+        <path d="M 0,-4 L 0,-24 M 0,-13 L -3.5,-19 M 0,-16 L 3.5,-22"
+              stroke="#f9f9f9"
+              stroke-width="0.9"
+              stroke-linecap="round"
+              opacity="0.85" />
+      </g>
+
+      <!-- Alternate Ice/Cyan Rim Petal -->
+      <g id="contoured-petal-alt">
+        <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
+              fill="url(#petalGradCyan)"
+              stroke="#f9f9f9"
+              stroke-width="1" />
+        <path d="M 0,-4 L 0,-23"
+              stroke="#f9f9f9"
+              stroke-width="1"
+              stroke-linecap="round"
+              opacity="0.75" />
+      </g>
+
+      <!-- Full 5-Petal Detailed Blossom with Gold Stamen Cluster -->
+      <g id="blossom-primary">
+        <circle cx="0" cy="0" r="28" fill="url(#coreGlow)" />
+        <use href="#contoured-petal" transform="rotate(0)" />
+        <use href="#contoured-petal" transform="rotate(72)" />
+        <use href="#contoured-petal" transform="rotate(144)" />
+        <use href="#contoured-petal" transform="rotate(216)" />
+        <use href="#contoured-petal" transform="rotate(288)" />
+        <circle cx="0" cy="0" r="6.5" fill="#79e5f9" opacity="0.55" />
+        <g stroke="#fedb9f" stroke-width="1.25" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-11" />
+          <line x1="0" y1="0" x2="8" y2="-7.5" />
+          <line x1="0" y1="0" x2="10.5" y2="2" />
+          <line x1="0" y1="0" x2="6.5" y2="9" />
+          <line x1="0" y1="0" x2="-6.5" y2="9" />
+          <line x1="0" y1="0" x2="-10.5" y2="2" />
+          <line x1="0" y1="0" x2="-8" y2="-7.5" />
+          <line x1="0" y1="0" x2="4" y2="-10" />
+          <line x1="0" y1="0" x2="-4" y2="10" />
+        </g>
+        <g fill="#fedb9f">
+          <circle cx="0" cy="-11.5" r="2" />
+          <circle cx="8.5" cy="-8" r="1.9" />
+          <circle cx="11" cy="2" r="2" />
+          <circle cx="7" cy="9.5" r="1.9" />
+          <circle cx="-7" cy="9.5" r="2" />
+          <circle cx="-11" cy="2" r="1.9" />
+          <circle cx="-8.5" cy="-8" r="2" />
+          <circle cx="4.2" cy="-10.5" r="1.6" fill="#f9f9f9" />
+          <circle cx="-4.2" cy="10.5" r="1.6" fill="#f9f9f9" />
+        </g>
+        <circle cx="0" cy="0" r="4.2" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
+      </g>
+
+      <!-- Secondary Ice/Cyan Variant Blossom -->
+      <g id="blossom-ice">
+        <circle cx="0" cy="0" r="25" fill="url(#coreGlow)" />
+        <use href="#contoured-petal-alt" transform="rotate(18)" />
+        <use href="#contoured-petal" transform="rotate(90)" />
+        <use href="#contoured-petal-alt" transform="rotate(162)" />
+        <use href="#contoured-petal" transform="rotate(234)" />
+        <use href="#contoured-petal-alt" transform="rotate(306)" />
+        <g stroke="#fedb9f" stroke-width="1.2" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-10" />
+          <line x1="0" y1="0" x2="9" y2="-4" />
+          <line x1="0" y1="0" x2="6" y2="8.5" />
+          <line x1="0" y1="0" x2="-6" y2="8.5" />
+          <line x1="0" y1="0" x2="-9" y2="-4" />
+        </g>
+        <g fill="#fedb9f">
+          <circle cx="0" cy="-10.5" r="1.9" />
+          <circle cx="9.5" cy="-4.2" r="1.9" />
+          <circle cx="6.2" cy="9" r="1.9" />
+          <circle cx="-6.2" cy="9" r="1.9" />
+          <circle cx="-9.5" cy="-4.2" r="1.9" />
+        </g>
+        <circle cx="0" cy="0" r="3.8" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
+      </g>
+
+      <!-- Small Unopened Botanical Bud -->
+      <g id="floral-bud">
+        <path d="M 0,0 C -6,-5 -7,-15 0,-21 C 7,-15 6,-5 0,0 Z"
+              fill="url(#petalGradPrimary)"
+              stroke="#79e5f9"
+              stroke-width="1" />
+        <path d="M -4,-2 C -2,-7 0,-11 0,-18" stroke="#f9f9f9" stroke-width="0.9" fill="none" />
+        <path d="M -5,1 C -2,-2 2,-2 5,1 L 0,5 Z" fill="#000000" stroke="#79e5f9" stroke-width="0.9" />
+      </g>
+
+      <!-- Tiny Detached Drifting Petal -->
+      <g id="drifting-petal">
+        <path d="M 0,0 C -5,-4 -7,-12 -2,-17 C 1,-19 4,-16 5,-12 C 6,-7 4,-2 0,0 Z"
+              fill="url(#petalGradPrimary)"
+              stroke="#c1fcf6"
+              stroke-width="0.8" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Safe Zone Main Overlay Stage -->
+  <div class="overlay-stage">
+    <div class="main-frame-wrapper">
+
+      <!-- Double-Layered Neon Border (Interior Strictly Transparent) -->
+      <div class="neon-frame"></div>
+
+      <!-- Animated Top-Right Light Beam -->
+      <div class="top-right-beam"></div>
+
+      <!-- Top-Right Swaying Hanging Light Strings with Glowing Pearl Tips -->
+      <div class="hanging-ornaments">
+        <div class="string s1"></div>
+        <div class="string s2"></div>
+        <div class="string s3"></div>
+      </div>
+
+      <!-- Top-Right Rotating Multi-Lobed Emblem Crest -->
+      <svg class="top-right-crest" viewBox="0 0 100 100">
+        <path d="M50 8 C62 8 68 21 79 25 C90 29 94 41 87 51 C94 61 90 73 79 77 C68 81 62 94 50 94 C38 94 32 81 21 77 C10 73 6 61 13 51 C6 41 10 29 21 25 C32 21 38 8 50 8 Z"
+              fill="#000000" stroke="#79e5f9" stroke-width="4.5" />
+        <path d="M50 18 C59 18 63 28 72 31 C81 34 83 43 78 51 C83 59 81 68 72 71 C63 74 59 84 50 84 C41 84 37 74 28 71 C19 68 17 59 22 51 C17 43 19 34 28 31 C37 28 41 18 50 18 Z"
+              fill="#f9f9f9" stroke="#c1fcf6" stroke-width="1.5" />
+        <circle cx="50" cy="51" r="14" fill="#000000" stroke="#79e5f9" stroke-width="2" />
+        <circle cx="50" cy="51" r="8.5" fill="#fedb9f" />
+        <circle cx="50" cy="51" r="3.5" fill="#f9f9f9" />
+      </svg>
+
+      <!-- Top-Left Elegant Curved Light Flourish & Corner 4-Point Star -->
+      <svg class="top-left-flourish" viewBox="0 0 250 200">
+        <path d="M 14,158 C 14,74 14,26 14,18 C 14,14 18,14 24,14 L 196,14 C 158,27 100,22 58,24 C 29,25 25,46 23,88 C 21,120 25,142 14,158 Z"
+              fill="#f9f9f9" />
+        <path d="M 20,72 A 50,50 0 0 0 70,20"
+              fill="none" stroke="#fedb9f" stroke-width="2.2" stroke-linecap="round" />
+        <!-- Corner 4-Point Star -->
+        <polygon points="48,44 51.5,52.5 60,56 51.5,59.5 48,68 44.5,59.5 36,56 44.5,52.5"
+                 fill="#f9f9f9" />
+        <circle cx="48" cy="56" r="2.5" fill="#fedb9f" />
+      </svg>
+
+      <!-- ================= INTEGRATED INNER LOWER DECK ================= -->
+      <div class="inner-lower-deck">
+        <!-- Layered Translucent Cloud Waves (#79e5f9 & #c1fcf6 tints) -->
+        <div class="inner-clouds-container">
+          <svg class="cloud-svg" viewBox="0 0 782 112" preserveAspectRatio="none">
+            <path d="M 0,74 Q 195,46 391,72 T 782,64 L 782,112 L 0,112 Z"
+                  fill="rgba(121, 229, 249, 0.14)" />
+            <path d="M 0,86 Q 260,62 520,84 T 782,76 L 782,112 L 0,112 Z"
+                  fill="rgba(193, 252, 246, 0.12)" />
+
+            <!-- Left Layered Cloud Silhouette -->
+            <path d="M 28,112 C 28,68 68,54 102,70 C 124,44 176,46 194,74 C 222,70 242,86 242,112 Z"
+                  fill="rgba(121, 229, 249, 0.28)" stroke="#c1fcf6" stroke-width="1.5" />
+            <path d="M 56,112 C 56,80 88,70 114,82 C 134,62 170,64 184,86 C 204,84 218,96 218,112 Z"
+                  fill="rgba(249, 249, 249, 0.92)" />
+
+            <!-- Right Layered Cloud Silhouette -->
+            <path d="M 540,112 C 540,72 574,58 604,72 C 626,48 674,50 690,76 C 716,74 754,88 754,112 Z"
+                  fill="rgba(193, 252, 246, 0.25)" stroke="#79e5f9" stroke-width="1.5" />
+            <path d="M 566,112 C 566,82 594,72 616,82 C 636,66 668,68 680,88 C 698,86 726,96 726,112 Z"
+                  fill="rgba(249, 249, 249, 0.92)" />
+          </svg>
+        </div>
+
+        <!-- Sleek Dark-Glass Nameplate Pill -->
+        <div class="streamer-nameplate">
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            <span>LIVE</span>
+          </div>
+          <div class="streamer-name">NAPIS DEL REY</div>
+          <div class="streamer-divider"></div>
+          <div class="streamer-tag">@napzisme</div>
+        </div>
+
+        <!-- Thin White Wireframe Underline with Endpoint Dots & Central Twinkling 4-Point Star -->
+        <div class="inner-wireframe">
+          <svg class="center-star" viewBox="0 0 24 24">
+            <polygon points="12,0 14.8,9.2 24,12 14.8,14.8 12,24 9.2,14.8 0,12 9.2,9.2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- ================= BOTTOM-LEFT BOTANICAL FLORAL CLUSTER ================= -->
+      <svg class="floral-cluster floral-left" viewBox="0 0 290 265">
+        <!-- Curved Organic Dark Branches with Cyan Rim Highlight -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M 226,248 C 172,216 116,176 34,118" stroke="#000000" stroke-width="8.5" />
+          <path d="M 226,248 C 172,216 116,176 34,118" stroke="#79e5f9" stroke-width="2" opacity="0.65" />
+
+          <path d="M 184,216 C 150,166 122,120 88,74" stroke="#000000" stroke-width="6.5" />
+          <path d="M 184,216 C 150,166 122,120 88,74" stroke="#c1fcf6" stroke-width="1.5" opacity="0.6" />
+
+          <path d="M 148,192 C 112,205 80,216 42,220" stroke="#000000" stroke-width="5.5" />
+          <path d="M 148,192 C 112,205 80,216 42,220" stroke="#79e5f9" stroke-width="1.3" opacity="0.55" />
+
+          <path d="M 118,162 C 85,142 64,110 48,78" stroke="#000000" stroke-width="4.5" />
+        </g>
+
+        <!-- Small Organic Leaves / Spurs -->
+        <path d="M 74,98 C 58,92 52,78 62,68 C 72,76 78,86 74,98 Z" fill="#79e5f9" stroke="#f9f9f9" stroke-width="1" opacity="0.85" />
+        <path d="M 145,142 C 142,124 150,112 162,108 C 164,122 156,134 145,142 Z" fill="#c1fcf6" stroke="#79e5f9" stroke-width="1" opacity="0.85" />
+        <path d="M 68,214 C 52,224 36,222 28,212 C 42,204 56,206 68,214 Z" fill="#79e5f9" stroke="#f9f9f9" stroke-width="1" opacity="0.8" />
+
+        <!-- Unopened Buds -->
+        <use href="#floral-bud" transform="translate(86, 72) rotate(-28) scale(0.95)" />
+        <use href="#floral-bud" transform="translate(32, 118) rotate(-55) scale(0.85)" />
+        <use href="#floral-bud" transform="translate(206, 228) rotate(42) scale(0.8)" />
+
+        <!-- Layered 5-Petal Contoured Blossoms -->
+        <use href="#blossom-ice" transform="translate(112, 108) scale(0.78) rotate(15)" />
+        <use href="#blossom-primary" transform="translate(58, 138) scale(0.95) rotate(-12)" />
+        <use href="#blossom-ice" transform="translate(84, 206) scale(0.76) rotate(24)" />
+        <use href="#blossom-primary" transform="translate(174, 202) scale(0.86) rotate(-20)" />
+        <!-- Hero Foreground Blossom -->
+        <use href="#blossom-primary" transform="translate(122, 172) scale(1.12) rotate(8)" />
+      </svg>
+
+      <!-- ================= BOTTOM-RIGHT BOTANICAL FLORAL CLUSTER ================= -->
+      <svg class="floral-cluster floral-right" viewBox="0 0 290 265">
+        <g transform="translate(290, 0) scale(-1, 1)">
+          <!-- Curved Organic Dark Branches with Cyan Rim Highlight -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 226,248 C 172,216 116,176 34,118" stroke="#000000" stroke-width="8.5" />
+            <path d="M 226,248 C 172,216 116,176 34,118" stroke="#79e5f9" stroke-width="2" opacity="0.65" />
+
+            <path d="M 184,216 C 150,166 122,120 88,74" stroke="#000000" stroke-width="6.5" />
+            <path d="M 184,216 C 150,166 122,120 88,74" stroke="#c1fcf6" stroke-width="1.5" opacity="0.6" />
+
+            <path d="M 148,192 C 112,205 80,216 42,220" stroke="#000000" stroke-width="5.5" />
+            <path d="M 148,192 C 112,205 80,216 42,220" stroke="#79e5f9" stroke-width="1.3" opacity="0.55" />
+
+            <path d="M 118,162 C 85,142 64,110 48,78" stroke="#000000" stroke-width="4.5" />
+          </g>
+
+          <!-- Small Organic Leaves / Spurs -->
+          <path d="M 74,98 C 58,92 52,78 62,68 C 72,76 78,86 74,98 Z" fill="#79e5f9" stroke="#f9f9f9" stroke-width="1" opacity="0.85" />
+          <path d="M 145,142 C 142,124 150,112 162,108 C 164,122 156,134 145,142 Z" fill="#c1fcf6" stroke="#79e5f9" stroke-width="1" opacity="0.85" />
+          <path d="M 68,214 C 52,224 36,222 28,212 C 42,204 56,206 68,214 Z" fill="#79e5f9" stroke="#f9f9f9" stroke-width="1" opacity="0.8" />
+
+          <!-- Unopened Buds -->
+          <use href="#floral-bud" transform="translate(86, 72) rotate(-28) scale(0.95)" />
+          <use href="#floral-bud" transform="translate(32, 118) rotate(-55) scale(0.85)" />
+          <use href="#floral-bud" transform="translate(206, 228) rotate(42) scale(0.8)" />
+
+          <!-- Layered 5-Petal Contoured Blossoms -->
+          <use href="#blossom-ice" transform="translate(112, 108) scale(0.78) rotate(15)" />
+          <use href="#blossom-primary" transform="translate(58, 138) scale(0.95) rotate(-12)" />
+          <use href="#blossom-ice" transform="translate(84, 206) scale(0.76) rotate(24)" />
+          <use href="#blossom-primary" transform="translate(174, 202) scale(0.86) rotate(-20)" />
+          <!-- Hero Foreground Blossom -->
+          <use href="#blossom-primary" transform="translate(122, 172) scale(1.12) rotate(8)" />
+        </g>
+      </svg>
+
+    </div>
+  </div>
+
+  <!-- Panel Toggle Preview untuk Testing di Browser -->
+  <div class="test-controls" id="testControls">
+    <button type="button" id="btnToggleBg" onclick="toggleBg()">BG: Transparan → Hitam (B)</button>
+    <button type="button" onclick="hideControls()">Sembunyikan (H)</button>
+  </div>
+
+  <script>
+    // Kontrol Toggle Background Hitam untuk Testing
+    const controlsEl = document.getElementById('testControls');
+    const btnToggleBg = document.getElementById('btnToggleBg');
+    let forceHidden = false;
+    let idleTimer = null;
+
+    function updateToggleLabel() {
+      const isDark = document.body.classList.contains('preview-dark');
+      btnToggleBg.textContent = isDark
+        ? 'BG: Hitam → Transparan (B)'
+        : 'BG: Transparan → Hitam (B)';
+    }
+
+    function scheduleAutoHide() {
+      clearTimeout(idleTimer);
+      // Jika sedang mode transparan (siap live), sembunyikan tombol otomatis setelah 3.5 detik tanpa gerakan mouse
+      if (!document.body.classList.contains('preview-dark') && !forceHidden) {
+        idleTimer = setTimeout(() => {
+          controlsEl.classList.add('idle-hidden');
+        }, 3500);
+      }
+    }
+
+    function toggleBg() {
+      document.body.classList.toggle('preview-dark');
+      controlsEl.classList.remove('idle-hidden');
+      updateToggleLabel();
+      scheduleAutoHide();
+    }
+
+    function hideControls() {
+      forceHidden = !forceHidden;
+      controlsEl.style.display = forceHidden ? 'none' : 'flex';
+      if (!forceHidden) {
+        controlsEl.classList.remove('idle-hidden');
+        scheduleAutoHide();
+      }
+    }
+
+    window.addEventListener('mousemove', () => {
+      if (!forceHidden) {
+        controlsEl.classList.remove('idle-hidden');
+        scheduleAutoHide();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'b' || e.key === 'B') toggleBg();
+      if (e.key === 'h' || e.key === 'H') hideControls();
+    });
+
+    if (window.obsstudio || navigator.userAgent.includes('OBS')) {
+      controlsEl.style.display = 'none';
+    } else {
+      scheduleAutoHide();
+    }
+  </script>
+</body>
+</html>

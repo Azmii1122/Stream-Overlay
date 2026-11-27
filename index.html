@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAPIS DEL REY — Stream Overlay Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #f9f9f9;
+      --gold: #fedb9f;
+      --ice: #c1fcf6;
+      --cyan: #79e5f9;
+      --bg-dark: #060b0e;
+      --card-bg: #0c161c;
+      --border: rgba(121, 229, 249, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #0d1f28 0%, var(--bg-dark) 65%);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #000;
+      background: var(--cyan);
+      padding: 4px 14px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(121, 229, 249, 0.5);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-shadow: 0 0 18px rgba(121, 229, 249, 0.45);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--ice);
+      opacity: 0.85;
+      font-size: 15px;
+    }
+
+    /* Grid Kartu Overlay */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .dim-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(254, 219, 159, 0.12);
+      border: 1px solid rgba(254, 219, 159, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Kotak Preview Iframe */
+    .preview-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      background-color: #05080a;
+      background-image:
+        linear-gradient(45deg, #0b1217 25%, transparent 25%),
+        linear-gradient(-45deg, #0b1217 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0b1217 75%),
+        linear-gradient(-45deg, transparent 75%, #0b1217 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      border: 1px solid rgba(193, 252, 246, 0.18);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-cam iframe {
+      width: 1080px;
+      height: 1920px;
+      border: none;
+      transform: scale(0.24);
+      transform-origin: center center;
+      pointer-events: none;
+      margin-top: 110px;
+    }
+
+    .preview-footer iframe {
+      width: 1080px;
+      height: 220px;
+      border: none;
+      transform: scale(0.42);
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    /* Bar URL & Tombol Copy */
+    .url-bar {
+      display: flex;
+      gap: 8px;
+      background: #060b0e;
+      border: 1px solid var(--border);
+      padding: 6px 6px 6px 12px;
+      border-radius: 10px;
+      align-items: center;
+    }
+
+    .url-text {
+      flex: 1;
+      font-size: 13px;
+      color: var(--ice);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: monospace;
+    }
+
+    .btn-copy {
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-copy:hover {
+      background: var(--ice);
+    }
+
+    .btn-copy.copied {
+      background: var(--gold);
+    }
+
+    .btn-open {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-open:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Panduan Pemasangan */
+    .guide-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .guide-card h2 {
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: #d9e8ec;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(121, 229, 249, 0.16);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    code {
+      background: rgba(121, 229, 249, 0.12);
+      color: var(--cyan);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">TikTok Live Studio Package</div>
+      <h1>NAPIS DEL REY (@napzisme)</h1>
+      <p>Gunakan tautan di bawah ini sebagai <strong>Link / Browser Source</strong> transparan di TikTok Live Studio.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Kartu 1: Camera Overlay -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">1. Camera Frame Overlay</div>
+            <div class="dim-pill">1080 × 1920 px</div>
+          </div>
+          <div class="preview-box preview-cam">
+            <iframe src="./camera.html" title="Camera Overlay Preview"></iframe>
+          </div>
+        </div>
+        <div class="url-bar">
+          <span class="url-text" id="camUrl">./camera.html</span>
+          <a href="./camera.html" target="_blank" class="btn-open">Buka</a>
+          <button class="btn-copy" onclick="copyUrl('camUrl', this)">Salin Link</button>
+        </div>
+      </div>
+
+      <!-- Kartu 2: Footer Overlay -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">2. Animated Footer Banner</div>
+            <div class="dim-pill">1080 × 220 px</div>
+          </div>
+          <div class="preview-box preview-footer">
+            <iframe src="./footer.html" title="Footer Overlay Preview"></iframe>
+          </div>
+        </div>
+        <div class="url-bar">
+          <span class="url-text" id="footerUrl">./footer.html</span>
+          <a href="./footer.html" target="_blank" class="btn-open">Buka</a>
+          <button class="btn-copy" onclick="copyUrl('footerUrl', this)">Salin Link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panduan Singkat untuk Streamer -->
+    <div class="guide-card">
+      <h2>Cara Pemasangan di TikTok Live Studio</h2>
+      <ul class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>Buka <strong>TikTok Live Studio</strong> dalam mode kanvas vertikal (<code>1080 × 1920</code>), lalu klik <strong>Add Source → Link</strong>.</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>Tempel link <strong>Camera Frame Overlay</strong>, atur <strong>Width: <code>1080</code></strong>, <strong>Height: <code>1920</code></strong>, dan <strong>FPS: <code>60</code></strong>. Posisikan layer ini tepat di atas layer kamera.</div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>Tambahkan <strong>Link</strong> kedua untuk <strong>Animated Footer Banner</strong>, atur <strong>Width: <code>1080</code></strong> dan <strong>Height: <code>220</code></strong>, lalu geser posisinya ke bawah area game (di atas kolom komentar).</div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>Tidak perlu mengaktifkan filter <em>Chroma Key</em> karena kedua overlay sudah berlatar transparan murni.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Otomatis menyusun URL penuh berdasarkan domain hosting (Vercel)
+    const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '');
+    document.getElementById('camUrl').textContent = baseUrl + '/camera.html';
+    document.getElementById('footerUrl').textContent = baseUrl + '/footer.html';
+
+    function copyUrl(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
