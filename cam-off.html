@@ -28,7 +28,7 @@
       user-select: none;
     }
 
-    /* Fixed 1280x720 Aspect-Scaled Scene Stage */
+    /* Main 16:9 Scene Container */
     .scene {
       position: relative;
       width: 100%;
@@ -41,40 +41,20 @@
         linear-gradient(180deg, #03070b 0%, #07141d 46%, #0d2634 82%, #133648 100%);
     }
 
-    /* Soft Breathing Aurora Glow Layers */
+    /* GPU-Composited Breathing Aurora Overlay (No Expensive CSS Blur Filter) */
     .aurora-mist {
       position: absolute;
-      inset: -10%;
+      inset: 0;
       background:
-        radial-gradient(ellipse 55% 35% at 72% 62%, rgba(121, 229, 249, 0.16), transparent 70%),
-        radial-gradient(ellipse 45% 30% at 25% 40%, rgba(254, 219, 159, 0.07), transparent 70%);
-      filter: blur(24px);
-      animation: auroraBreathe 8s ease-in-out infinite alternate;
+        radial-gradient(ellipse 52% 40% at 74% 62%, rgba(121, 229, 249, 0.2), transparent 72%),
+        radial-gradient(ellipse 44% 34% at 22% 38%, rgba(254, 219, 159, 0.09), transparent 72%);
+      will-change: opacity, transform;
+      animation: auroraBreathe 7s ease-in-out infinite alternate;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Background Starfield & Drifting Petals Canvas */
-    #skyCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    /* Foreground Depth-of-Field Blurred Petals Canvas */
-    #fgCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 16;
-    }
-
-    /* Celestial Orbit Arcs (Right Side, Inspired by Reference) */
+    /* Celestial Orbit Arcs (Right Horizon) */
     .celestial-arcs {
       position: absolute;
       inset: 0;
@@ -84,12 +64,39 @@
       z-index: 2;
     }
 
-    .orbit-dash {
-      stroke-dasharray: 8 10;
-      animation: dashDrift 28s linear infinite;
+    /* Background Stars & Midground Petals Canvas (Pre-rendered Offscreen Sprites) */
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
     }
 
-    /* Top-Left Swaying Glowing Pearl Strings */
+    /* Foreground Bokeh Petals Canvas (Pre-blurred Offscreen Sprites) */
+    #fgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    /* Subtle Translucent Mist Clouds Along Bottom Horizon */
+    .horizon-clouds {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 24%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Top-Left Swaying Glowing Pearl Strings (GPU Composited) */
     .hanging-pearls {
       position: absolute;
       top: 0;
@@ -105,60 +112,61 @@
       top: 0;
       width: 2px;
       background: linear-gradient(180deg, rgba(121, 229, 249, 0.45) 0%, var(--ice) 65%, var(--white) 100%);
-      box-shadow: 0 0 8px rgba(121, 229, 249, 0.6);
       transform-origin: top center;
+      will-change: transform;
+      backface-visibility: hidden;
     }
 
     .pearl-string::after {
       content: "";
       position: absolute;
-      bottom: -6px;
-      left: -4px;
-      width: 10px;
-      height: 10px;
+      bottom: -8px;
+      left: -6px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--white);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--gold);
+      background: radial-gradient(circle, #ffffff 35%, #fedb9f 62%, rgba(121, 229, 249, 0) 100%);
     }
 
     .ps-1 { left: 8px;   height: 92px;  animation: gentleSway 4.4s ease-in-out infinite; }
     .ps-2 { left: 64px;  height: 58px;  animation: gentleSway 3.7s ease-in-out infinite reverse; }
     .ps-3 { left: 118px; height: 116px; animation: gentleSway 5.1s ease-in-out infinite 0.6s; }
 
-    /* Sculpted 5-Lobed Glowing Crest Emblems */
+    /* Sculpted 5-Lobed Glowing Crest Emblems (Zero CSS Drop-Shadow Filter = Locked 60fps) */
     .hero-crest-right {
       position: absolute;
-      right: 7.5%;
-      bottom: 11%;
-      width: 26%;
-      max-width: 340px;
+      right: 6.5%;
+      bottom: 9.5%;
+      width: 28%;
+      max-width: 365px;
       aspect-ratio: 1 / 1;
       z-index: 7;
       pointer-events: none;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 26px rgba(121, 229, 249, 0.35));
+      will-change: transform;
+      backface-visibility: hidden;
       animation: crestFloatRight 6.8s ease-in-out infinite;
     }
 
-    .crest-inner-spin {
-      transform-origin: 150px 150px;
-      animation: slowCrestPulse 5s ease-in-out infinite alternate;
+    .crest-pulse-glow {
+      will-change: opacity;
+      animation: pulseOpacity 3.6s ease-in-out infinite alternate;
     }
 
     .secondary-crest-left {
       position: absolute;
-      left: -1.5%;
-      bottom: -9%;
-      width: 19.5%;
-      max-width: 255px;
+      left: -2%;
+      bottom: -10%;
+      width: 21%;
+      max-width: 270px;
       aspect-ratio: 1 / 1;
       z-index: 6;
       pointer-events: none;
-      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 20px rgba(121, 229, 249, 0.3));
+      will-change: transform;
+      backface-visibility: hidden;
       animation: crestFloatLeft 7.4s ease-in-out infinite;
     }
 
-    /* Left Cascading Botanical Blossom Branch */
+    /* Left Cascading Botanical Blossom Branch (Pure GPU Transform) */
     .left-cascade-branch {
       position: absolute;
       top: 4%;
@@ -169,11 +177,12 @@
       z-index: 10;
       pointer-events: none;
       transform-origin: 0% 25%;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 12px rgba(121, 229, 249, 0.25));
+      will-change: transform;
+      backface-visibility: hidden;
       animation: branchBreezeLeft 5.8s ease-in-out infinite;
     }
 
-    /* Bottom-Right Lush Botanical Blossom Canopy */
+    /* Bottom-Right Lush Botanical Blossom Canopy (Pure GPU Transform) */
     .right-blossom-canopy {
       position: absolute;
       right: -1.5%;
@@ -184,70 +193,53 @@
       z-index: 11;
       pointer-events: none;
       transform-origin: 85% 95%;
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(121, 229, 249, 0.25));
+      will-change: transform;
+      backface-visibility: hidden;
       animation: canopyBreezeRight 6.2s ease-in-out infinite;
     }
 
-    /* Subtle Translucent Mist Clouds Along Bottom Horizon */
-    .horizon-clouds {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 24%;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0.85;
-    }
-
-    /* Keyframes */
+    /* Pure Compositor Keyframes (Transform & Opacity Only) */
     @keyframes auroraBreathe {
-      0%   { transform: scale(1) translate(0, 0); opacity: 0.75; }
-      100% { transform: scale(1.08) translate(-12px, -8px); opacity: 1; }
-    }
-
-    @keyframes dashDrift {
-      from { stroke-dashoffset: 0; }
-      to   { stroke-dashoffset: -180; }
+      0%   { opacity: 0.55; transform: scale(1); }
+      100% { opacity: 1;    transform: scale(1.05); }
     }
 
     @keyframes gentleSway {
-      0%, 100% { transform: rotate(-3deg); }
-      50%      { transform: rotate(3.2deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50%      { transform: translate3d(0, 0, 0) rotate(3.2deg); }
     }
 
     @keyframes crestFloatRight {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50%      { transform: translateY(-8px) rotate(1.8deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50%      { transform: translate3d(0, -8px, 0) rotate(1.8deg); }
     }
 
     @keyframes crestFloatLeft {
-      0%, 100% { transform: translateY(0px) rotate(-8deg); }
-      50%      { transform: translateY(-6px) rotate(-5.5deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+      50%      { transform: translate3d(0, -6px, 0) rotate(-5.5deg); }
     }
 
-    @keyframes slowCrestPulse {
-      0%   { filter: brightness(0.96); }
-      100% { filter: brightness(1.08); }
+    @keyframes pulseOpacity {
+      0%   { opacity: 0.45; }
+      100% { opacity: 0.95; }
     }
 
     @keyframes branchBreezeLeft {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50%      { transform: rotate(2deg) scale(1.015); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50%      { transform: translate3d(0, 0, 0) rotate(1.9deg); }
     }
 
     @keyframes canopyBreezeRight {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50%      { transform: rotate(-1.4deg) scale(1.014); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50%      { transform: translate3d(0, 0, 0) rotate(-1.3deg); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Shared SVG Definitions (Consistent with NAPIS DEL REY Camera & Footer Overlays) -->
+  <!-- Shared SVG Definitions (Baked Radial Glows Instead of Expensive CSS Drop-Shadows) -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
-      <!-- Botanical Petal Gradients -->
       <linearGradient id="petalGradPrimary" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#f9f9f9" />
         <stop offset="60%" stop-color="#c1fcf6" />
@@ -265,13 +257,26 @@
         <stop offset="100%" stop-color="#194d5e" stop-opacity="0.88" />
       </linearGradient>
 
+      <!-- Baked Soft Shadow + Cyan Aura Under Each Blossom -->
+      <radialGradient id="blossomDropAura" cx="50%" cy="52%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.65" />
+        <stop offset="68%" stop-color="#04131a" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#04131a" stop-opacity="0" />
+      </radialGradient>
+
       <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#fedb9f" stop-opacity="0.95" />
-        <stop offset="65%" stop-color="#79e5f9" stop-opacity="0.42" />
+        <stop offset="65%" stop-color="#79e5f9" stop-opacity="0.4" />
         <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
       </radialGradient>
 
       <!-- 3D Sculpted Crest Gradients -->
+      <radialGradient id="crestAmbientAura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#79e5f9" stop-opacity="0.48" />
+        <stop offset="58%" stop-color="#79e5f9" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
+      </radialGradient>
+
       <linearGradient id="crestOuterRim" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#c1fcf6" />
         <stop offset="48%" stop-color="#79e5f9" />
@@ -285,7 +290,7 @@
         <stop offset="100%" stop-color="#79e5f9" />
       </radialGradient>
 
-      <!-- Single Contoured Botanical Petal -->
+      <!-- Contoured Botanical Petals -->
       <g id="contoured-petal">
         <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
               fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
@@ -308,7 +313,8 @@
 
       <!-- Primary 5-Petal Blossom -->
       <g id="blossom-primary">
-        <circle cx="0" cy="0" r="28" fill="url(#coreGlow)" />
+        <circle cx="0" cy="4" r="40" fill="url(#blossomDropAura)" />
+        <circle cx="0" cy="0" r="26" fill="url(#coreGlow)" />
         <use href="#contoured-petal" transform="rotate(0)" />
         <use href="#contoured-petal" transform="rotate(72)" />
         <use href="#contoured-petal" transform="rotate(144)" />
@@ -338,7 +344,8 @@
 
       <!-- Ice-Cyan Variant Blossom -->
       <g id="blossom-ice">
-        <circle cx="0" cy="0" r="25" fill="url(#coreGlow)" />
+        <circle cx="0" cy="4" r="38" fill="url(#blossomDropAura)" />
+        <circle cx="0" cy="0" r="24" fill="url(#coreGlow)" />
         <use href="#contoured-petal-alt" transform="rotate(18)" />
         <use href="#contoured-petal" transform="rotate(90)" />
         <use href="#contoured-petal-alt" transform="rotate(162)" />
@@ -354,7 +361,7 @@
         <circle cx="0" cy="0" r="3.8" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
       </g>
 
-      <!-- Soft Shaded Background Silhouette Blossom (Depth Layer) -->
+      <!-- Soft Shaded Background Silhouette Blossom -->
       <g id="blossom-shadow">
         <use href="#contoured-petal-back" transform="rotate(0)" />
         <use href="#contoured-petal-back" transform="rotate(72)" />
@@ -372,9 +379,9 @@
         <path d="M -5,1 C -2,-2 2,-2 5,1 L 0,5 Z" fill="#051319" stroke="#79e5f9" stroke-width="0.9" />
       </g>
 
-      <!-- Reusable 5-Lobed Sculpted Sakura/Pantera Lantern Crest Path -->
+      <!-- Reusable 5-Lobed Sculpted Lantern Crest (Baked Shadow & Glow) -->
       <g id="sculpted-five-crest">
-        <!-- Outer Beveled Cyan/Ice Frame -->
+        <circle cx="150" cy="150" r="146" fill="url(#crestAmbientAura)" />
         <g fill="url(#crestOuterRim)" stroke="#f9f9f9" stroke-width="2.5">
           <circle cx="150" cy="78"  r="54" />
           <circle cx="218" cy="128" r="54" />
@@ -383,7 +390,6 @@
           <circle cx="82"  cy="128" r="54" />
           <circle cx="150" cy="150" r="68" stroke="none" />
         </g>
-        <!-- Clean Unified Outer Rim Overlay -->
         <g fill="url(#crestOuterRim)">
           <circle cx="150" cy="78"  r="52.5" />
           <circle cx="218" cy="128" r="52.5" />
@@ -392,7 +398,6 @@
           <circle cx="82"  cy="128" r="52.5" />
           <circle cx="150" cy="150" r="68" />
         </g>
-        <!-- Deep Recessed Dark Glass Trench -->
         <g fill="#06161f">
           <circle cx="150" cy="92"  r="39" />
           <circle cx="205" cy="132" r="39" />
@@ -401,7 +406,6 @@
           <circle cx="95"  cy="132" r="39" />
           <circle cx="150" cy="150" r="54" />
         </g>
-        <!-- Inner Glowing Cyan Rim -->
         <g fill="#79e5f9" opacity="0.45">
           <circle cx="150" cy="98"  r="33" />
           <circle cx="199" cy="134" r="33" />
@@ -410,7 +414,6 @@
           <circle cx="101" cy="134" r="33" />
           <circle cx="150" cy="150" r="47" />
         </g>
-        <!-- Radiant Pure-Light Lantern Core -->
         <g fill="url(#crestLanternCore)">
           <circle cx="150" cy="102" r="29.5" />
           <circle cx="195" cy="135" r="29.5" />
@@ -419,7 +422,6 @@
           <circle cx="105" cy="135" r="29.5" />
           <circle cx="150" cy="150" r="44" />
         </g>
-        <!-- Subtle Golden Emblem Filigree Inside Core -->
         <circle cx="150" cy="150" r="22" fill="none" stroke="#fedb9f" stroke-width="1.6" opacity="0.65" />
         <polygon points="150,134 154,146 166,150 154,154 150,166 146,154 134,150 146,146" fill="#fedb9f" opacity="0.85" />
       </g>
@@ -434,13 +436,13 @@
     <svg class="celestial-arcs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
       <path d="M 1310,65 C 1135,195 1075,380 1125,585"
             fill="none" stroke="rgba(193, 252, 246, 0.42)" stroke-width="1.6" />
-      <path class="orbit-dash" d="M 1330,115 C 1170,235 1110,405 1155,600"
-            fill="none" stroke="rgba(254, 219, 159, 0.32)" stroke-width="1.2" />
+      <path d="M 1330,115 C 1170,235 1110,405 1155,600"
+            fill="none" stroke="rgba(254, 219, 159, 0.32)" stroke-width="1.2" stroke-dasharray="8 10" />
       <circle cx="1138" cy="285" r="3.5" fill="#fedb9f" opacity="0.8" />
       <circle cx="1196" cy="182" r="2.5" fill="#c1fcf6" opacity="0.75" />
     </svg>
 
-    <!-- Twinkling Stars & Midground Wind-Blown Petals -->
+    <!-- Fast Pre-Cached Sprite Canvas for Stars & Midground Petals -->
     <canvas id="skyCanvas"></canvas>
 
     <!-- Subtle Horizon Cloud Waves -->
@@ -459,38 +461,36 @@
     </div>
 
     <!-- Secondary Peeking 5-Lobed Lantern Crest (Bottom-Left) -->
-    <svg class="secondary-crest-left" viewBox="0 0 300 300">
-      <use href="#sculpted-five-crest" />
+    <svg class="secondary-crest-left" viewBox="0 0 320 320">
+      <g transform="translate(10, 10)">
+        <use href="#sculpted-five-crest" />
+      </g>
     </svg>
 
     <!-- Hero 5-Lobed Sculpted Lantern Crest (Bottom-Right) -->
-    <svg class="hero-crest-right" viewBox="0 0 300 300">
-      <g class="crest-inner-spin">
+    <svg class="hero-crest-right" viewBox="0 0 320 320">
+      <g transform="translate(10, 10)">
         <use href="#sculpted-five-crest" />
+        <circle class="crest-pulse-glow" cx="150" cy="150" r="85" fill="url(#coreGlow)" />
       </g>
     </svg>
 
     <!-- Left Cascading Botanical Blossom Branch -->
     <svg class="left-cascade-branch" viewBox="0 0 280 490">
-      <!-- Organic Dark Branches with Cyan Rim -->
       <g fill="none" stroke-linecap="round">
         <path d="M -8,45 C 24,115 48,175 118,242" stroke="#051117" stroke-width="7.5" />
         <path d="M -8,45 C 24,115 48,175 118,242" stroke="#79e5f9" stroke-width="1.6" opacity="0.6" />
-
         <path d="M 52,168 C 96,192 142,208 182,216" stroke="#051117" stroke-width="4.5" />
         <path d="M 52,168 C 96,192 142,208 182,216" stroke="#c1fcf6" stroke-width="1.2" opacity="0.55" />
-
         <path d="M -6,235 C 18,285 28,335 44,398" stroke="#051117" stroke-width="6" />
         <path d="M -6,235 C 18,285 28,335 44,398" stroke="#79e5f9" stroke-width="1.4" opacity="0.5" />
       </g>
 
-      <!-- Small Delicate Buds Along Twig Tips -->
       <use href="#floral-bud" transform="translate(184, 216) rotate(78) scale(0.82)" />
       <use href="#floral-bud" transform="translate(154, 238) rotate(110) scale(0.75)" />
       <use href="#floral-bud" transform="translate(122, 245) rotate(132) scale(0.85)" />
       <use href="#floral-bud" transform="translate(44, 400) rotate(155) scale(0.8)" />
 
-      <!-- Cascading Layered 5-Petal Blossoms -->
       <use href="#blossom-shadow" transform="translate(26, 95) scale(0.95) rotate(22)" />
       <use href="#blossom-ice" transform="translate(8, 38) scale(0.92) rotate(18)" />
       <use href="#blossom-primary" transform="translate(16, 128) scale(1.08) rotate(-14)" />
@@ -502,38 +502,31 @@
 
     <!-- Bottom-Right Lush Multi-Layered Botanical Blossom Bed -->
     <svg class="right-blossom-canopy" viewBox="0 0 700 390">
-      <!-- Deep Background Shadow Blossoms for Volume -->
       <use href="#blossom-shadow" transform="translate(645, 130) scale(1.18) rotate(14)" />
       <use href="#blossom-shadow" transform="translate(595, 215) scale(1.25) rotate(-18)" />
       <use href="#blossom-shadow" transform="translate(465, 295) scale(1.15) rotate(25)" />
       <use href="#blossom-shadow" transform="translate(330, 332) scale(1.1) rotate(-10)" />
 
-      <!-- Supporting Dark Branches -->
       <g fill="none" stroke-linecap="round">
         <path d="M 710,365 C 580,330 430,320 245,365" stroke="#051117" stroke-width="9" />
         <path d="M 710,245 C 645,215 610,165 590,95" stroke="#051117" stroke-width="7" />
         <path d="M 495,335 C 435,305 385,275 345,248" stroke="#051117" stroke-width="6" />
       </g>
 
-      <!-- Buds -->
       <use href="#floral-bud" transform="translate(232, 366) rotate(-72) scale(0.88)" />
       <use href="#floral-bud" transform="translate(588, 92) rotate(-18) scale(0.92)" />
       <use href="#floral-bud" transform="translate(342, 246) rotate(-48) scale(0.85)" />
 
-      <!-- Midground & Foreground Contoured 5-Petal Blossoms -->
-      <!-- Right Vertical Column -->
       <use href="#blossom-ice" transform="translate(648, 86) scale(1.12) rotate(-16)" />
       <use href="#blossom-primary" transform="translate(668, 156) scale(1.22) rotate(12)" />
       <use href="#blossom-ice" transform="translate(624, 218) scale(1.08) rotate(-24)" />
       <use href="#blossom-primary" transform="translate(665, 272) scale(1.24) rotate(8)" />
 
-      <!-- Center-Right Cluster Framing the Lantern Crest -->
       <use href="#blossom-primary" transform="translate(568, 278) scale(1.18) rotate(-14)" />
       <use href="#blossom-ice" transform="translate(498, 326) scale(1.12) rotate(19)" />
       <use href="#blossom-primary" transform="translate(402, 266) scale(1.16) rotate(-8)" />
       <use href="#blossom-ice" transform="translate(442, 312) scale(0.98) rotate(28)" />
 
-      <!-- Lower Sweeping Blossom Carpet -->
       <use href="#blossom-primary" transform="translate(618, 348) scale(1.26) rotate(15)" />
       <use href="#blossom-ice" transform="translate(534, 362) scale(1.16) rotate(-12)" />
       <use href="#blossom-primary" transform="translate(454, 364) scale(1.2) rotate(6)" />
@@ -542,7 +535,7 @@
       <use href="#blossom-ice" transform="translate(256, 372) scale(0.92) rotate(-16)" />
     </svg>
 
-    <!-- Foreground Soft-Bokeh Drifting Petals -->
+    <!-- Foreground Soft-Bokeh Drifting Petals (Pre-Blurred Sprites) -->
     <canvas id="fgCanvas"></canvas>
   </div>
 
@@ -550,8 +543,8 @@
     (function () {
       const skyCanvas = document.getElementById("skyCanvas");
       const fgCanvas = document.getElementById("fgCanvas");
-      const skyCtx = skyCanvas.getContext("2d");
-      const fgCtx = fgCanvas.getContext("2d");
+      const skyCtx = skyCanvas.getContext("2d", { alpha: true, desynchronized: true });
+      const fgCtx = fgCanvas.getContext("2d", { alpha: true, desynchronized: true });
 
       let W = 1280;
       let H = 720;
@@ -567,157 +560,225 @@
       window.addEventListener("resize", resize);
       resize();
 
-      // 1. Twinkling Night-Sky Stars
-      const starColors = ["#f9f9f9", "#c1fcf6", "#79e5f9", "#fedb9f"];
-      const stars = Array.from({ length: 48 }, (_, i) => ({
-        rx: Math.random(),
-        ry: Math.random() * 0.86,
-        r: 0.8 + Math.random() * 1.9,
-        baseAlpha: 0.25 + Math.random() * 0.65,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.012 + Math.random() * 0.026,
-        color: starColors[i % starColors.length],
-        sparkle: i % 9 === 0
-      }));
+      // ================= PRE-RENDERED OFFSCREEN SPRITES (ZERO PER-FRAME BLUR COST) =================
+      function createStarSprite(color, isSparkle) {
+        const size = 32;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const g = c.getContext("2d");
+        const cx = size / 2;
 
-      // 2. Midground Crisp Drifting Botanical Petals
+        const rad = g.createRadialGradient(cx, cx, 0, cx, cx, cx * 0.85);
+        rad.addColorStop(0, color);
+        rad.addColorStop(0.35, color);
+        rad.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = rad;
+        g.beginPath();
+        g.arc(cx, cx, cx * 0.85, 0, Math.PI * 2);
+        g.fill();
+
+        if (isSparkle) {
+          g.fillStyle = "#ffffff";
+          g.beginPath();
+          g.moveTo(cx, 2);
+          g.lineTo(cx + 2, cx - 2);
+          g.lineTo(size - 2, cx);
+          g.lineTo(cx + 2, cx + 2);
+          g.lineTo(cx, size - 2);
+          g.lineTo(cx - 2, cx + 2);
+          g.lineTo(2, cx);
+          g.lineTo(cx - 2, cx - 2);
+          g.closePath();
+          g.fill();
+        } else {
+          g.fillStyle = "#ffffff";
+          g.beginPath();
+          g.arc(cx, cx, 3.2, 0, Math.PI * 2);
+          g.fill();
+        }
+        return c;
+      }
+
+      function createPetalSprite(colorTop, colorBot, blurred) {
+        const w = blurred ? 84 : 44;
+        const h = blurred ? 96 : 52;
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const g = c.getContext("2d");
+
+        if (blurred) {
+          g.filter = "blur(4px)";
+        }
+
+        const cx = w / 2;
+        const cy = h * 0.82;
+        const s = blurred ? 20 : 12;
+
+        const grad = g.createLinearGradient(cx, cy - s * 2, cx, cy);
+        grad.addColorStop(0, colorTop);
+        grad.addColorStop(1, colorBot);
+
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(cx, cy);
+        g.bezierCurveTo(cx - s * 0.7, cy - s * 0.5, cx - s * 0.9, cy - s * 1.45, cx - s * 0.24, cy - s * 1.9);
+        g.bezierCurveTo(cx, cy - s * 1.62, cx, cy - s * 1.62, cx + s * 0.24, cy - s * 1.9);
+        g.bezierCurveTo(cx + s * 0.9, cy - s * 1.45, cx + s * 0.7, cy - s * 0.5, cx, cy);
+        g.closePath();
+        g.fill();
+
+        return c;
+      }
+
+      const starSprites = [
+        createStarSprite("#f9f9f9", false),
+        createStarSprite("#c1fcf6", false),
+        createStarSprite("#79e5f9", false),
+        createStarSprite("#fedb9f", false)
+      ];
+      const sparkleSprites = [
+        createStarSprite("#c1fcf6", true),
+        createStarSprite("#fedb9f", true)
+      ];
+
+      const midPetalSprites = [
+        createPetalSprite("#ffffff", "#c1fcf6", false),
+        createPetalSprite("#f9f9f9", "#79e5f9", false),
+        createPetalSprite("#c1fcf6", "#79e5f9", false)
+      ];
+
+      const fgPetalSprites = [
+        createPetalSprite("#c1fcf6", "#79e5f9", true),
+        createPetalSprite("#f9f9f9", "#c1fcf6", true)
+      ];
+
+      // 1. Twinkling Stars
+      const stars = Array.from({ length: 44 }, (_, i) => {
+        const isSparkle = i % 9 === 0;
+        return {
+          rx: Math.random(),
+          ry: Math.random() * 0.84,
+          size: isSparkle ? (14 + Math.random() * 10) : (7 + Math.random() * 8),
+          baseAlpha: 0.3 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.9 + Math.random() * 1.6,
+          sprite: isSparkle
+            ? sparkleSprites[i % sparkleSprites.length]
+            : starSprites[i % starSprites.length]
+        };
+      });
+
+      // 2. Midground Wind-Blown Petals
       const midPetals = Array.from({ length: 16 }, (_, i) => ({
         x: Math.random() * W,
         y: Math.random() * H,
-        size: 6 + Math.random() * 6.5,
-        vx: 0.35 + Math.random() * 0.55,
-        vy: 0.22 + Math.random() * 0.42,
+        scale: 0.6 + Math.random() * 0.55,
+        vx: 26 + Math.random() * 34,
+        vy: 16 + Math.random() * 26,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.024,
+        vRot: (Math.random() - 0.5) * 1.4,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.018 + Math.random() * 0.016,
-        alpha: 0.45 + Math.random() * 0.4,
-        tint: i % 3 === 0 ? "#c1fcf6" : i % 4 === 0 ? "#79e5f9" : "#f9f9f9"
+        swaySpeed: 1.2 + Math.random() * 1.1,
+        alpha: 0.55 + Math.random() * 0.38,
+        sprite: midPetalSprites[i % midPetalSprites.length]
       }));
 
-      // 3. Foreground Soft-Focus Bokeh Petals (Parallax Depth-of-Field)
+      // 3. Foreground Soft-Bokeh Petals
       const fgPetals = Array.from({ length: 6 }, (_, i) => ({
         x: Math.random() * W,
         y: Math.random() * H,
-        size: 15 + Math.random() * 10,
-        vx: 0.75 + Math.random() * 0.65,
-        vy: 0.38 + Math.random() * 0.45,
+        scale: 0.75 + Math.random() * 0.55,
+        vx: 52 + Math.random() * 40,
+        vy: 26 + Math.random() * 28,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.018,
+        vRot: (Math.random() - 0.5) * 1.1,
         swayPhase: Math.random() * Math.PI * 2,
-        alpha: 0.22 + Math.random() * 0.2,
-        tint: i % 2 === 0 ? "#79e5f9" : "#c1fcf6"
+        alpha: 0.24 + Math.random() * 0.2,
+        sprite: fgPetalSprites[i % fgPetalSprites.length]
       }));
 
-      function drawPetalShape(ctx, size, color, alpha, blurPx) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        if (blurPx > 0) {
-          ctx.shadowBlur = blurPx;
-          ctx.shadowColor = color;
-        }
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(-size * 0.65, -size * 0.5, -size * 0.85, -size * 1.45, -size * 0.22, -size * 1.9);
-        ctx.bezierCurveTo(0, -size * 1.65, 0, -size * 1.65, size * 0.22, -size * 1.9);
-        ctx.bezierCurveTo(size * 0.85, -size * 1.45, size * 0.65, -size * 0.5, 0, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
+      let lastTime = performance.now();
 
-      function animate() {
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
         skyCtx.clearRect(0, 0, W, H);
         fgCtx.clearRect(0, 0, W, H);
 
-        // Render Twinkling Stars
+        // Draw Stars via Hardware-Accelerated drawImage
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.phase += s.speed;
+          s.phase += s.speed * dt;
           const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
-          const sx = s.rx * W;
-          const sy = s.ry * H;
-
-          skyCtx.save();
+          const half = s.size * 0.5;
           skyCtx.globalAlpha = s.baseAlpha * twinkle;
-          skyCtx.fillStyle = s.color;
-          skyCtx.shadowBlur = 8;
-          skyCtx.shadowColor = s.color;
-
-          if (s.sparkle) {
-            const len = s.r * 3.2 * (0.7 + 0.3 * twinkle);
-            skyCtx.beginPath();
-            skyCtx.moveTo(sx, sy - len);
-            skyCtx.lineTo(sx + s.r * 0.7, sy - s.r * 0.7);
-            skyCtx.lineTo(sx + len, sy);
-            skyCtx.lineTo(sx + s.r * 0.7, sy + s.r * 0.7);
-            skyCtx.lineTo(sx, sy + len);
-            skyCtx.lineTo(sx - s.r * 0.7, sy + s.r * 0.7);
-            skyCtx.lineTo(sx - len, sy);
-            skyCtx.lineTo(sx - s.r * 0.7, sy - s.r * 0.7);
-            skyCtx.closePath();
-            skyCtx.fill();
-          } else {
-            skyCtx.beginPath();
-            skyCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
-            skyCtx.fill();
-          }
-          skyCtx.restore();
+          skyCtx.drawImage(s.sprite, s.rx * W - half, s.ry * H - half, s.size, s.size);
         }
 
-        // Render Midground Wind-Blown Petals
+        // Draw Midground Petals via Hardware-Accelerated drawImage
         for (let i = 0; i < midPetals.length; i++) {
           const p = midPetals[i];
-          p.swayPhase += p.swaySpeed;
-          p.x += p.vx + Math.cos(p.swayPhase) * 0.28;
-          p.y += p.vy + Math.sin(p.swayPhase) * 0.18;
-          p.rot += p.vRot;
+          p.swayPhase += p.swaySpeed * dt;
+          p.x += (p.vx + Math.cos(p.swayPhase) * 18) * dt;
+          p.y += (p.vy + Math.sin(p.swayPhase) * 12) * dt;
+          p.rot += p.vRot * dt;
 
-          if (p.x > W + 35 || p.y > H + 35) {
+          if (p.x > W + 40 || p.y > H + 40) {
             if (Math.random() < 0.6) {
-              p.x = -25;
+              p.x = -35;
               p.y = Math.random() * H * 0.75;
             } else {
               p.x = Math.random() * W * 0.75;
-              p.y = -25;
+              p.y = -35;
             }
           }
 
+          const sw = p.sprite.width * p.scale;
+          const sh = p.sprite.height * p.scale;
+          const flutter = 0.72 + 0.28 * Math.sin(p.swayPhase);
+
           skyCtx.save();
+          skyCtx.globalAlpha = p.alpha;
           skyCtx.translate(p.x, p.y);
           skyCtx.rotate(p.rot);
-          skyCtx.scale(1, 0.72 + 0.28 * Math.sin(p.swayPhase));
-          drawPetalShape(skyCtx, p.size, p.tint, p.alpha, 6);
+          skyCtx.scale(1, flutter);
+          skyCtx.drawImage(p.sprite, -sw * 0.5, -sh * 0.5, sw, sh);
           skyCtx.restore();
         }
 
-        // Render Foreground Soft-Bokeh Petals
+        // Draw Foreground Bokeh Petals via Pre-Blurred Sprite drawImage
         for (let i = 0; i < fgPetals.length; i++) {
           const fp = fgPetals[i];
-          fp.swayPhase += 0.015;
-          fp.x += fp.vx;
-          fp.y += fp.vy + Math.sin(fp.swayPhase) * 0.25;
-          fp.rot += fp.vRot;
+          fp.swayPhase += 1.0 * dt;
+          fp.x += fp.vx * dt;
+          fp.y += (fp.vy + Math.sin(fp.swayPhase) * 16) * dt;
+          fp.rot += fp.vRot * dt;
 
-          if (fp.x > W + 60 || fp.y > H + 60) {
-            fp.x = -50;
+          if (fp.x > W + 80 || fp.y > H + 80) {
+            fp.x = -70;
             fp.y = Math.random() * H * 0.7;
           }
 
+          const sw = fp.sprite.width * fp.scale;
+          const sh = fp.sprite.height * fp.scale;
+          const flutter = 0.68 + 0.32 * Math.cos(fp.swayPhase);
+
           fgCtx.save();
-          fgCtx.filter = "blur(3px)";
+          fgCtx.globalAlpha = fp.alpha;
           fgCtx.translate(fp.x, fp.y);
           fgCtx.rotate(fp.rot);
-          fgCtx.scale(1, 0.65 + 0.35 * Math.cos(fp.swayPhase));
-          drawPetalShape(fgCtx, fp.size, fp.tint, fp.alpha, 14);
+          fgCtx.scale(1, flutter);
+          fgCtx.drawImage(fp.sprite, -sw * 0.5, -sh * 0.5, sw, sh);
           fgCtx.restore();
         }
 
         requestAnimationFrame(animate);
       }
 
-      animate();
+      requestAnimationFrame(animate);
     })();
   </script>
 </body>
