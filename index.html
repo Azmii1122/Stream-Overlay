@@ -313,10 +313,28 @@
             <iframe src="./footer.html" title="Footer Overlay Preview"></iframe>
           </div>
         </div>
+          <div class="url-bar">
+            <span class="url-text" id="footerUrl">./footer.html</span>
+            <a href="./footer.html" target="_blank" class="btn-open">Buka</a>
+            <button class="btn-copy" onclick="copyUrl('footerUrl', this)">Salin Link</button>
+          </div>
+        </div>
+
+      <!-- Kartu 3: Camera Off Animated Scene -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">3. Camera Off Scene (Non-Text)</div>
+            <div class="dim-pill">1280 × 720 px (16:9)</div>
+          </div>
+          <div class="preview-box preview-cam">
+            <iframe src="./cam-off.html" title="Camera Off Scene Preview"></iframe>
+          </div>
+        </div>
         <div class="url-bar">
-          <span class="url-text" id="footerUrl">./footer.html</span>
-          <a href="./footer.html" target="_blank" class="btn-open">Buka</a>
-          <button class="btn-copy" onclick="copyUrl('footerUrl', this)">Salin Link</button>
+          <span class="url-text" id="camOffUrl">./cam-off.html</span>
+          <a href="./cam-off.html" target="_blank" class="btn-open">Buka</a>
+          <button class="btn-copy" onclick="copyUrl('camOffUrl', this)">Salin Link</button>
         </div>
       </div>
     </div>
@@ -339,7 +357,11 @@
         </li>
         <li>
           <span class="step-num">4</span>
-          <div>Tidak perlu mengaktifkan filter <em>Chroma Key</em> karena kedua overlay sudah berlatar transparan murni.</div>
+          <div>Untuk kondisi webcam mati (<em>Off-Cam</em>), tambahkan <strong>Link</strong> <strong>Camera Off Scene</strong> dengan ukuran sama persis (<strong>Width: <code>1280</code></strong>, <strong>Height: <code>720</code></strong>) tepat di posisi webcam (di bawah layer <em>Camera Frame Overlay</em>).</div>
+        </li>
+        <li>
+          <span class="step-num">5</span>
+          <div>Tidak perlu mengaktifkan filter <em>Chroma Key</em> karena overlay sudah berlatar transparan murni.</div>
         </li>
       </ul>
     </div>
@@ -350,6 +372,7 @@
     const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '');
     document.getElementById('camUrl').textContent = baseUrl + '/camera.html';
     document.getElementById('footerUrl').textContent = baseUrl + '/footer.html';
+    document.getElementById('camOffUrl').textContent = baseUrl + '/cam-off.html';
 
     function copyUrl(elementId, btn) {
       const text = document.getElementById(elementId).textContent;
