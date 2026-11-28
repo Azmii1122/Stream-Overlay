@@ -26,58 +26,12 @@
       width: 1080px;
       height: 220px;
       overflow: hidden;
-      background: transparent;
+      background: transparent !important;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* Mode Test Background Hitam */
-    html.preview-dark,
-    html.preview-dark body {
-      background: #000000;
-    }
-
-    /* Tombol Toggle Preview (Otomatis hilang saat idle di mode Transparan / OBS) */
-    .test-controls {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      background: rgba(0, 0, 0, 0.88);
-      border: 1.5px solid var(--cyan);
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 12px rgba(121, 229, 249, 0.35);
-      transition: opacity 0.35s ease;
-    }
-
-    .test-controls.idle-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .test-controls button {
-      background: #0d171b;
-      color: var(--white);
-      border: 1px solid rgba(121, 229, 249, 0.7);
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .test-controls button:hover {
-      background: var(--cyan);
-      color: var(--black);
     }
 
     /* Centered 920x124 Footer Container (Aligned with 920px Camera Frame) */
@@ -553,69 +507,7 @@
     </div>
   </div>
 
-  <!-- Panel Toggle Preview untuk Testing di Browser -->
-  <div class="test-controls" id="testControls">
-    <button type="button" id="btnToggleBg" onclick="toggleBg()">BG: Transparan → Hitam (B)</button>
-    <button type="button" onclick="hideControls()">Sembunyikan (H)</button>
-  </div>
-
   <script>
-    // Kontrol Toggle Background Hitam untuk Testing
-    const controlsEl = document.getElementById("testControls");
-    const btnToggleBg = document.getElementById("btnToggleBg");
-    let forceHidden = false;
-    let idleTimer = null;
-
-    function updateToggleLabel() {
-      const isDark = document.documentElement.classList.contains("preview-dark");
-      btnToggleBg.textContent = isDark
-        ? "BG: Hitam → Transparan (B)"
-        : "BG: Transparan → Hitam (B)";
-    }
-
-    function scheduleAutoHide() {
-      clearTimeout(idleTimer);
-      if (!document.documentElement.classList.contains("preview-dark") && !forceHidden) {
-        idleTimer = setTimeout(() => {
-          controlsEl.classList.add("idle-hidden");
-        }, 3500);
-      }
-    }
-
-    function toggleBg() {
-      document.documentElement.classList.toggle("preview-dark");
-      controlsEl.classList.remove("idle-hidden");
-      updateToggleLabel();
-      scheduleAutoHide();
-    }
-
-    function hideControls() {
-      forceHidden = !forceHidden;
-      controlsEl.style.display = forceHidden ? "none" : "flex";
-      if (!forceHidden) {
-        controlsEl.classList.remove("idle-hidden");
-        scheduleAutoHide();
-      }
-    }
-
-    window.addEventListener("mousemove", () => {
-      if (!forceHidden) {
-        controlsEl.classList.remove("idle-hidden");
-        scheduleAutoHide();
-      }
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "b" || e.key === "B") toggleBg();
-      if (e.key === "h" || e.key === "H") hideControls();
-    });
-
-    if (window.obsstudio || navigator.userAgent.includes("OBS")) {
-      controlsEl.style.display = "none";
-    } else {
-      scheduleAutoHide();
-    }
-
     const slides = [
       { text: "DONET DI BIO", accent: "gold" },
       { text: "JANGAN LUPA TAPTAP GUSY", accent: "cyan" },

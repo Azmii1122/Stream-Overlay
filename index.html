@@ -136,13 +136,12 @@
     }
 
     .preview-cam iframe {
-      width: 1080px;
-      height: 1920px;
+      width: 1280px;
+      height: 720px;
       border: none;
-      transform: scale(0.24);
+      transform: scale(0.32);
       transform-origin: center center;
       pointer-events: none;
-      margin-top: 110px;
     }
 
     .preview-footer iframe {
@@ -290,7 +289,7 @@
         <div>
           <div class="card-header">
             <div class="card-title">1. Camera Frame Overlay</div>
-            <div class="dim-pill">1080 × 1920 px</div>
+            <div class="dim-pill">1280 × 720 px (16:9)</div>
           </div>
           <div class="preview-box preview-cam">
             <iframe src="./camera.html" title="Camera Overlay Preview"></iframe>
@@ -332,7 +331,7 @@
         </li>
         <li>
           <span class="step-num">2</span>
-          <div>Tempel link <strong>Camera Frame Overlay</strong>, atur <strong>Width: <code>1080</code></strong>, <strong>Height: <code>1920</code></strong>, dan <strong>FPS: <code>60</code></strong>. Posisikan layer ini tepat di atas layer kamera.</div>
+          <div>Tempel link <strong>Camera Frame Overlay</strong>, atur <strong>Width: <code>1280</code></strong>, <strong>Height: <code>720</code></strong> (rasio <code>16:9</code> — <strong>jangan</strong> pilih <em>Full Size</em> ke kanvas vertikal), dan <strong>FPS: <code>60</code></strong>. Taruh layer ini di atas layer webcam, lalu tarik lebarnya mentok kiri-kanan sampai pas menutupi kamera.</div>
         </li>
         <li>
           <span class="step-num">3</span>
