@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — Stream Footer Overlay (1080x220)</title>
+  <title>NAPIS DEL REY — Stream Footer Overlay (1280x300)</title>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
   <style>
     @import url('https://fonts.cdnfonts.com/css/komika-axis');
@@ -23,8 +23,8 @@
     }
 
     html, body {
-      width: 1080px;
-      height: 220px;
+      width: 1280px;
+      height: 300px;
       overflow: hidden;
       background: transparent !important;
       display: flex;
@@ -34,11 +34,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Centered 920x124 Footer Container (Aligned with 920px Camera Frame) */
+    /* Centered 1200x168 Footer Container inside 1280x300 Canvas */
     .footer-wrapper {
       position: relative;
-      width: 920px;
-      height: 124px;
+      width: 1200px;
+      height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -50,13 +50,13 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 16px;
-      border: 3.5px solid var(--cyan);
-      background: rgba(0, 0, 0, 0.8);
+      border-radius: 18px;
+      border: 4px solid var(--cyan);
+      background: rgba(0, 0, 0, 0.82);
       box-shadow:
         0 0 14px var(--cyan),
         0 0 28px rgba(121, 229, 249, 0.42),
-        inset 0 0 20px rgba(121, 229, 249, 0.24);
+        inset 0 0 22px rgba(121, 229, 249, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,35 +69,35 @@
     .footer-frame::after {
       content: "";
       position: absolute;
-      inset: 6px;
-      border-radius: 10px;
+      inset: 7px;
+      border-radius: 12px;
       border: 1.5px solid var(--ice);
       opacity: 0.68;
       pointer-events: none;
       z-index: 2;
     }
 
-    /* Animated Glowing Light Beam Along Top-Right Edge */
+    /* Animated Glowing Light Beam Along Top-Right Edge (3s = exact divisor of 12s) */
     .top-right-beam {
       position: absolute;
       top: -8px;
-      right: 54px;
-      width: 200px;
-      height: 3.5px;
+      right: 64px;
+      width: 240px;
+      height: 4px;
       background: linear-gradient(90deg, transparent 0%, var(--ice) 45%, var(--white) 80%, var(--cyan) 100%);
       border-radius: 4px;
       box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--ice);
-      animation: beamPulse 3.2s ease-in-out infinite;
+      animation: beamPulse 3s ease-in-out infinite;
       z-index: 7;
     }
 
     /* Sleek White Curved Corner Flourish + 4-Point Gold Star (Top-Left) */
     .top-left-flourish {
       position: absolute;
-      top: -10px;
-      left: -10px;
-      width: 155px;
-      height: 105px;
+      top: -11px;
+      left: -11px;
+      width: 185px;
+      height: 126px;
       z-index: 10;
       pointer-events: none;
       filter: drop-shadow(0 0 8px var(--cyan));
@@ -109,7 +109,7 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 68px;
+      height: 84px;
       pointer-events: none;
       z-index: 1;
     }
@@ -118,8 +118,8 @@
     .text-viewport {
       position: relative;
       z-index: 5;
-      width: 790px;
-      height: 98px;
+      width: 1040px;
+      height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -128,19 +128,19 @@
     .promo-text {
       position: absolute;
       font-family: 'Komika Axis', 'Bangers', 'Impact', sans-serif;
-      font-size: 43px;
+      font-size: 54px;
       line-height: 1;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
       color: var(--white);
       white-space: nowrap;
       text-align: center;
       transform-origin: center center;
       will-change: transform, opacity;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
 
       /* Multi-layered 3D Cyan/Ice Extrusion + Deep Drop Shadow + Neon Bloom */
-      -webkit-text-stroke: 1.5px #072229;
+      -webkit-text-stroke: 1.8px #072229;
       paint-order: stroke fill;
       text-shadow:
         0 1px 0 #c1fcf6,
@@ -149,14 +149,14 @@
         0 4px 0 #2a7d91,
         0 5px 0 #185160,
         0 6px 0 #0d333d,
-        0 8px 14px rgba(0, 0, 0, 0.95),
-        0 0 20px rgba(121, 229, 249, 0.72);
+        0 9px 16px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(121, 229, 249, 0.72);
     }
 
     /* Gold Highlight 3D Variant ("DONET DI BIO") */
     .promo-text.gold-accent {
       color: var(--gold);
-      -webkit-text-stroke: 1.5px #261603;
+      -webkit-text-stroke: 1.8px #261603;
       paint-order: stroke fill;
       text-shadow:
         0 1px 0 #fff5e0,
@@ -165,30 +165,21 @@
         0 4px 0 #9e6d24,
         0 5px 0 #66430f,
         0 6px 0 #382205,
-        0 8px 14px rgba(0, 0, 0, 0.95),
-        0 0 22px rgba(254, 219, 159, 0.75);
-    }
-
-    /* Snappy Pop-In & Pop-Out Animation Classes */
-    .promo-text.pop-in {
-      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    .promo-text.pop-out {
-      animation: popOut 0.24s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+        0 9px 16px rgba(0, 0, 0, 0.95),
+        0 0 24px rgba(254, 219, 159, 0.75);
     }
 
     /* ================= EXTERNAL BOTTOM WIREFRAME & TWINKLING STAR ================= */
     .bottom-wireframe {
       position: absolute;
-      bottom: -12px;
-      left: 36px;
-      right: 36px;
-      height: 22px;
-      border-left: 1.8px solid var(--white);
-      border-right: 1.8px solid var(--white);
-      border-bottom: 1.8px solid var(--white);
-      border-radius: 0 0 12px 12px;
+      bottom: -14px;
+      left: 44px;
+      right: 44px;
+      height: 26px;
+      border-left: 2px solid var(--white);
+      border-right: 2px solid var(--white);
+      border-bottom: 2px solid var(--white);
+      border-radius: 0 0 14px 14px;
       filter: drop-shadow(0 0 6px var(--cyan));
       pointer-events: none;
       z-index: 6;
@@ -198,91 +189,57 @@
     .bottom-wireframe::after {
       content: "";
       position: absolute;
-      top: -3.5px;
-      width: 6.5px;
-      height: 6.5px;
+      top: -4px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--white);
       box-shadow: 0 0 8px var(--cyan);
     }
 
-    .bottom-wireframe::before { left: -4px; }
-    .bottom-wireframe::after  { right: -4px; }
+    .bottom-wireframe::before { left: -4.5px; }
+    .bottom-wireframe::after  { right: -4.5px; }
 
     .center-star {
       position: absolute;
-      bottom: -10px;
+      bottom: -11px;
       left: 50%;
       transform: translateX(-50%);
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       fill: var(--white);
       filter: drop-shadow(0 0 8px var(--gold)) drop-shadow(0 0 12px var(--cyan));
-      animation: starTwinkle 2.5s ease-in-out infinite;
+      animation: starTwinkle 3s ease-in-out infinite;
     }
 
-    /* ================= BOTANICAL FLORAL CLUSTERS (MATCHING CAMERA OVERLAY) ================= */
+    /* ================= BOTANICAL FLORAL CLUSTERS ================= */
     .floral-cluster {
       position: absolute;
-      width: 152px;
-      height: 140px;
+      width: 178px;
+      height: 164px;
       z-index: 12;
       pointer-events: none;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 10px rgba(121, 229, 249, 0.25));
     }
 
     .floral-left {
-      bottom: -18px;
+      bottom: -20px;
       left: -24px;
       transform-origin: 75% 90%;
-      animation: breezeLeft 5.2s ease-in-out infinite;
+      animation: breezeLeft 6s ease-in-out infinite;
     }
 
     .floral-right {
-      top: -20px;
+      top: -22px;
       right: -24px;
       transform-origin: 25% 15%;
-      animation: breezeRight 5.6s ease-in-out infinite;
+      animation: breezeRight 6s ease-in-out infinite;
     }
 
-    /* ================= KEYFRAMES ================= */
-    @keyframes popIn {
-      0% {
-        transform: scale(0.32) translateY(8px);
-        opacity: 0;
-      }
-      65% {
-        transform: scale(1.08) translateY(-1px);
-        opacity: 1;
-      }
-      85% {
-        transform: scale(0.97) translateY(0);
-        opacity: 1;
-      }
-      100% {
-        transform: scale(1) translateY(0);
-        opacity: 1;
-      }
-    }
-
-    @keyframes popOut {
-      0% {
-        transform: scale(1) translateY(0);
-        opacity: 1;
-      }
-      30% {
-        transform: scale(1.07) translateY(-1px);
-        opacity: 1;
-      }
-      100% {
-        transform: scale(0.32) translateY(6px);
-        opacity: 0;
-      }
-    }
-
+    /* ================= KEYFRAMES (EXACT DIVISORS OF 12s LOOP) ================= */
     @keyframes beamPulse {
-      0%, 100% { opacity: 0.45; width: 155px; }
-      50% { opacity: 1; width: 225px; }
+      0%, 100% { opacity: 0.45; width: 185px; }
+      50% { opacity: 1; width: 265px; }
     }
 
     @keyframes breezeLeft {
@@ -303,7 +260,7 @@
 </head>
 <body>
 
-  <!-- Shared SVG Definitions for Detailed 5-Petal Botanical Blossoms (Identical to Camera Overlay) -->
+  <!-- Shared SVG Definitions for Detailed 5-Petal Botanical Blossoms -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <linearGradient id="petalGradPrimary" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -324,35 +281,21 @@
         <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
       </radialGradient>
 
-      <!-- Contoured Botanical Petal with Notched Tip & Central Vein -->
       <g id="contoured-petal">
         <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
-              fill="url(#petalGradPrimary)"
-              stroke="#79e5f9"
-              stroke-width="1" />
+              fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
         <path d="M 0,-3 C -6,-10 -8,-21 -4,-28 C -2,-30 0,-27 0,-25 C 0,-27 2,-30 4,-28 C 8,-21 6,-10 0,-3 Z"
-              fill="#c1fcf6"
-              opacity="0.55" />
+              fill="#c1fcf6" opacity="0.55" />
         <path d="M 0,-4 L 0,-24 M 0,-13 L -3.5,-19 M 0,-16 L 3.5,-22"
-              stroke="#f9f9f9"
-              stroke-width="0.9"
-              stroke-linecap="round"
-              opacity="0.85" />
+              stroke="#f9f9f9" stroke-width="0.9" stroke-linecap="round" opacity="0.85" />
       </g>
 
       <g id="contoured-petal-alt">
         <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
-              fill="url(#petalGradCyan)"
-              stroke="#f9f9f9"
-              stroke-width="1" />
-        <path d="M 0,-4 L 0,-23"
-              stroke="#f9f9f9"
-              stroke-width="1"
-              stroke-linecap="round"
-              opacity="0.75" />
+              fill="url(#petalGradCyan)" stroke="#f9f9f9" stroke-width="1" />
+        <path d="M 0,-4 L 0,-23" stroke="#f9f9f9" stroke-width="1" stroke-linecap="round" opacity="0.75" />
       </g>
 
-      <!-- Primary 5-Petal Detailed Blossom with Gold Stamen Cluster -->
       <g id="blossom-primary">
         <circle cx="0" cy="0" r="28" fill="url(#coreGlow)" />
         <use href="#contoured-petal" transform="rotate(0)" />
@@ -382,7 +325,6 @@
         <circle cx="0" cy="0" r="4.2" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
       </g>
 
-      <!-- Secondary Ice/Cyan Variant Blossom -->
       <g id="blossom-ice">
         <circle cx="0" cy="0" r="25" fill="url(#coreGlow)" />
         <use href="#contoured-petal-alt" transform="rotate(18)" />
@@ -407,12 +349,9 @@
         <circle cx="0" cy="0" r="3.8" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
       </g>
 
-      <!-- Small Unopened Botanical Bud -->
       <g id="floral-bud">
         <path d="M 0,0 C -6,-5 -7,-15 0,-21 C 7,-15 6,-5 0,0 Z"
-              fill="url(#petalGradPrimary)"
-              stroke="#79e5f9"
-              stroke-width="1" />
+              fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
         <path d="M -4,-2 C -2,-7 0,-11 0,-18" stroke="#f9f9f9" stroke-width="0.9" fill="none" />
         <path d="M -5,1 C -2,-2 2,-2 5,1 L 0,5 Z" fill="#000000" stroke="#79e5f9" stroke-width="0.9" />
       </g>
@@ -436,24 +375,22 @@
     <!-- Main Footer Neon Frame -->
     <div class="footer-frame">
       <!-- Translucent Layered Cloud Silhouettes Inside Bottom Edge -->
-      <svg class="footer-clouds" viewBox="0 0 920 68" preserveAspectRatio="none">
-        <path d="M 0,46 Q 230,28 460,48 T 920,40 L 920,68 L 0,68 Z"
+      <svg class="footer-clouds" viewBox="0 0 1200 84" preserveAspectRatio="none">
+        <path d="M 0,56 Q 300,34 600,58 T 1200,48 L 1200,84 L 0,84 Z"
               fill="rgba(121, 229, 249, 0.11)" />
-        <!-- Left Cyan/Ice Cloud -->
-        <path d="M 38,68 C 38,36 74,26 104,40 C 126,20 174,22 190,46 C 214,44 232,54 232,68 Z"
-              fill="rgba(121, 229, 249, 0.24)" stroke="#c1fcf6" stroke-width="1.2" />
-        <path d="M 64,68 C 64,48 92,40 116,50 C 134,36 168,38 180,54 C 198,53 210,60 210,68 Z"
+        <path d="M 48,84 C 48,44 96,32 136,50 C 164,24 228,26 250,56 C 282,54 306,66 306,84 Z"
+              fill="rgba(121, 229, 249, 0.24)" stroke="#c1fcf6" stroke-width="1.4" />
+        <path d="M 82,84 C 82,58 118,48 150,61 C 174,44 218,46 234,66 C 258,65 274,74 274,84 Z"
               fill="rgba(249, 249, 249, 0.85)" />
-        <!-- Right Gold/Ice Cloud -->
-        <path d="M 688,68 C 688,38 724,28 752,41 C 774,22 820,24 836,46 C 858,44 882,54 882,68 Z"
-              fill="rgba(254, 219, 159, 0.22)" stroke="#fedb9f" stroke-width="1.2" />
-        <path d="M 714,68 C 714,48 742,40 764,50 C 782,36 814,38 826,54 C 842,53 860,60 860,68 Z"
+        <path d="M 894,84 C 894,46 942,34 980,51 C 1008,26 1068,28 1090,56 C 1120,54 1152,66 1152,84 Z"
+              fill="rgba(254, 219, 159, 0.22)" stroke="#fedb9f" stroke-width="1.4" />
+        <path d="M 928,84 C 928,58 964,48 994,61 C 1018,44 1060,46 1076,66 C 1098,65 1122,74 1122,84 Z"
               fill="rgba(249, 249, 249, 0.85)" />
       </svg>
 
       <!-- Centered 3D Announcement Banner -->
       <div class="text-viewport">
-        <div id="promoText" class="promo-text gold-accent pop-in">DONET DI BIO</div>
+        <div id="promoText" class="promo-text gold-accent">DONET DI BIO</div>
       </div>
     </div>
 
@@ -477,7 +414,7 @@
       <use href="#blossom-primary" transform="translate(120, 172) scale(1.1) rotate(8)" />
     </svg>
 
-    <!-- Top-Right Botanical Floral Cluster (Internally Oriented so Zero CSS Mirror Offset Bug) -->
+    <!-- Top-Right Botanical Floral Cluster -->
     <svg class="floral-cluster floral-right" viewBox="0 0 290 265">
       <g transform="translate(290, 265) scale(-1, -1)">
         <g fill="none" stroke-linecap="round">
@@ -508,39 +445,99 @@
   </div>
 
   <script>
-    const slides = [
-      { text: "DONET DI BIO", accent: "gold" },
-      { text: "JANGAN LUPA TAPTAP GUSY", accent: "cyan" },
-      { text: "WELCOME TO STREAM", accent: "cyan" }
-    ];
+    (function () {
+      const slides = [
+        { text: "DONET DI BIO", accent: "gold" },
+        { text: "JANGAN LUPA TAPTAP GUSY", accent: "cyan" },
+        { text: "WELCOME TO STREAM", accent: "cyan" }
+      ];
 
-    let currentIndex = 0;
-    const textEl = document.getElementById("promoText");
+      const textEl = document.getElementById("promoText");
+      let externalControl = false;
 
-    function cycleText() {
-      // 1. Snappy Pop-Out
-      textEl.classList.remove("pop-in");
-      textEl.classList.add("pop-out");
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
 
-      setTimeout(() => {
-        // 2. Swap text & color variant while hidden
-        currentIndex = (currentIndex + 1) % slides.length;
-        const nextSlide = slides[currentIndex];
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
 
-        textEl.textContent = nextSlide.text;
-        textEl.classList.toggle("gold-accent", nextSlide.accent === "gold");
+      function easeInCubic(t) {
+        return t * t * t;
+      }
 
-        // Force reflow so pop-in animation restarts cleanly
-        textEl.classList.remove("pop-out");
-        void textEl.offsetWidth;
+      // Deterministic 12.0s Seamless Loop (3 slides x 4.0s)
+      function renderBannerAtTime(tSec) {
+        const loopT = ((tSec % 12) + 12) % 12;
+        // Shift phase by +0.38s so t=0.0s is steady "DONET DI BIO" at scale(1), opacity:1!
+        const shifted = (loopT + 0.38) % 12;
+        const idx = Math.floor(shifted / 4) % 3;
+        const local = shifted % 4; // [0..4)
 
-        // 3. Elastic Pop-In
-        textEl.classList.add("pop-in");
-      }, 240);
-    }
+        const slide = slides[idx];
+        if (textEl.textContent !== slide.text) {
+          textEl.textContent = slide.text;
+        }
+        textEl.classList.toggle("gold-accent", slide.accent === "gold");
 
-    // Rotate announcement every 4 seconds (4000ms)
-    setInterval(cycleText, 4000);
+        let scale = 1;
+        let ty = 0;
+        let opacity = 1;
+
+        if (local < 0.38) {
+          // Elastic Pop-In (0.38s)
+          const p = local / 0.38;
+          if (p < 0.65) {
+            const k = easeOutCubic(p / 0.65);
+            scale = lerp(0.32, 1.08, k);
+            ty = lerp(8, -1, k);
+            opacity = Math.min(1, k * 1.35);
+          } else if (p < 0.85) {
+            const k = (p - 0.65) / 0.2;
+            scale = lerp(1.08, 0.97, k);
+            ty = lerp(-1, 0, k);
+            opacity = 1;
+          } else {
+            const k = (p - 0.85) / 0.15;
+            scale = lerp(0.97, 1.0, k);
+            ty = 0;
+            opacity = 1;
+          }
+        } else if (local > 3.76) {
+          // Snappy Pop-Out (0.24s)
+          const p = (local - 3.76) / 0.24;
+          if (p < 0.3) {
+            const k = p / 0.3;
+            scale = lerp(1.0, 1.07, k);
+            ty = lerp(0, -1, k);
+            opacity = 1;
+          } else {
+            const k = easeInCubic((p - 0.3) / 0.7);
+            scale = lerp(1.07, 0.32, k);
+            ty = lerp(-1, 6, k);
+            opacity = lerp(1, 0, k);
+          }
+        }
+
+        textEl.style.transform = `scale(${scale.toFixed(4)}) translateY(${ty.toFixed(2)}px)`;
+        textEl.style.opacity = opacity.toFixed(4);
+      }
+
+      window.__setRenderTime = function (tSec) {
+        externalControl = true;
+        renderBannerAtTime(tSec);
+      };
+
+      const start = performance.now();
+      function tick(now) {
+        if (!externalControl) {
+          renderBannerAtTime((now - start) / 1000);
+          requestAnimationFrame(tick);
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>

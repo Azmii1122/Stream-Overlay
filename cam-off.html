@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — Camera Off Animated Scene (1280x720)</title>
+  <title>NAPIS DEL REY — Camera Off Animated Scene (1280x620)</title>
   <style>
     :root {
       --cyan: #79e5f9;
@@ -20,15 +20,15 @@
     }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
+      width: 1280px;
+      height: 620px;
       overflow: hidden;
       background: #040b10;
       position: relative;
       user-select: none;
     }
 
-    /* Main 16:9 Scene Container */
+    /* Main 1280x620 Scene Container */
     .scene {
       position: relative;
       width: 100%;
@@ -41,7 +41,7 @@
         linear-gradient(180deg, #03070b 0%, #07141d 46%, #0d2634 82%, #133648 100%);
     }
 
-    /* GPU-Composited Breathing Aurora Overlay (No Expensive CSS Blur Filter) */
+    /* GPU-Composited Breathing Aurora Overlay (6s alternate = 12s exact loop) */
     .aurora-mist {
       position: absolute;
       inset: 0;
@@ -49,7 +49,7 @@
         radial-gradient(ellipse 52% 40% at 74% 62%, rgba(121, 229, 249, 0.2), transparent 72%),
         radial-gradient(ellipse 44% 34% at 22% 38%, rgba(254, 219, 159, 0.09), transparent 72%);
       will-change: opacity, transform;
-      animation: auroraBreathe 7s ease-in-out infinite alternate;
+      animation: auroraBreathe 6s ease-in-out infinite alternate;
       pointer-events: none;
       z-index: 1;
     }
@@ -64,7 +64,7 @@
       z-index: 2;
     }
 
-    /* Background Stars & Midground Petals Canvas (Pre-rendered Offscreen Sprites) */
+    /* Background Stars & Midground Petals Canvas */
     #skyCanvas {
       position: absolute;
       inset: 0;
@@ -74,7 +74,7 @@
       z-index: 4;
     }
 
-    /* Foreground Bokeh Petals Canvas (Pre-blurred Offscreen Sprites) */
+    /* Foreground Bokeh Petals Canvas */
     #fgCanvas {
       position: absolute;
       inset: 0;
@@ -96,13 +96,13 @@
       opacity: 0.85;
     }
 
-    /* Top-Left Swaying Glowing Pearl Strings (GPU Composited) */
+    /* Top-Left Swaying Glowing Pearl Strings (Exact Divisors of 12s) */
     .hanging-pearls {
       position: absolute;
       top: 0;
       left: 5.2%;
       width: 150px;
-      height: 165px;
+      height: 150px;
       z-index: 8;
       pointer-events: none;
     }
@@ -128,77 +128,73 @@
       background: radial-gradient(circle, #ffffff 35%, #fedb9f 62%, rgba(121, 229, 249, 0) 100%);
     }
 
-    .ps-1 { left: 8px;   height: 92px;  animation: gentleSway 4.4s ease-in-out infinite; }
-    .ps-2 { left: 64px;  height: 58px;  animation: gentleSway 3.7s ease-in-out infinite reverse; }
-    .ps-3 { left: 118px; height: 116px; animation: gentleSway 5.1s ease-in-out infinite 0.6s; }
+    .ps-1 { left: 8px;   height: 82px;  animation: gentleSway 4s ease-in-out infinite; }
+    .ps-2 { left: 64px;  height: 52px;  animation: gentleSway 3s ease-in-out infinite reverse; }
+    .ps-3 { left: 118px; height: 102px; animation: gentleSway 6s ease-in-out infinite; }
 
-    /* Sculpted 5-Lobed Glowing Crest Emblems (Zero CSS Drop-Shadow Filter = Locked 60fps) */
+    /* Sculpted 5-Lobed Glowing Crest Emblems (6s = exact divisor of 12s) */
     .hero-crest-right {
       position: absolute;
       right: 6.5%;
-      bottom: 9.5%;
-      width: 28%;
-      max-width: 365px;
-      aspect-ratio: 1 / 1;
+      bottom: 8.5%;
+      width: 315px;
+      height: 315px;
       z-index: 7;
       pointer-events: none;
       will-change: transform;
       backface-visibility: hidden;
-      animation: crestFloatRight 6.8s ease-in-out infinite;
+      animation: crestFloatRight 6s ease-in-out infinite;
     }
 
     .crest-pulse-glow {
       will-change: opacity;
-      animation: pulseOpacity 3.6s ease-in-out infinite alternate;
+      animation: pulseOpacity 3s ease-in-out infinite alternate;
     }
 
     .secondary-crest-left {
       position: absolute;
-      left: -2%;
-      bottom: -10%;
-      width: 21%;
-      max-width: 270px;
-      aspect-ratio: 1 / 1;
+      left: -1.8%;
+      bottom: -11%;
+      width: 235px;
+      height: 235px;
       z-index: 6;
       pointer-events: none;
       will-change: transform;
       backface-visibility: hidden;
-      animation: crestFloatLeft 7.4s ease-in-out infinite;
+      animation: crestFloatLeft 6s ease-in-out infinite;
     }
 
-    /* Left Cascading Botanical Blossom Branch (Pure GPU Transform) */
+    /* Left Cascading Botanical Blossom Branch */
     .left-cascade-branch {
       position: absolute;
-      top: 4%;
+      top: 3%;
       left: -1.2%;
-      width: 22%;
-      max-width: 290px;
+      width: 255px;
       height: auto;
       z-index: 10;
       pointer-events: none;
       transform-origin: 0% 25%;
       will-change: transform;
       backface-visibility: hidden;
-      animation: branchBreezeLeft 5.8s ease-in-out infinite;
+      animation: branchBreezeLeft 6s ease-in-out infinite;
     }
 
-    /* Bottom-Right Lush Botanical Blossom Canopy (Pure GPU Transform) */
+    /* Bottom-Right Lush Botanical Blossom Canopy */
     .right-blossom-canopy {
       position: absolute;
       right: -1.5%;
-      bottom: -2.5%;
-      width: 54%;
-      max-width: 700px;
+      bottom: -3%;
+      width: 635px;
       height: auto;
       z-index: 11;
       pointer-events: none;
       transform-origin: 85% 95%;
       will-change: transform;
       backface-visibility: hidden;
-      animation: canopyBreezeRight 6.2s ease-in-out infinite;
+      animation: canopyBreezeRight 6s ease-in-out infinite;
     }
 
-    /* Pure Compositor Keyframes (Transform & Opacity Only) */
+    /* Pure Compositor Keyframes (Exact Divisors of 12s Loop) */
     @keyframes auroraBreathe {
       0%   { opacity: 0.55; transform: scale(1); }
       100% { opacity: 1;    transform: scale(1.05); }
@@ -237,7 +233,7 @@
 </head>
 <body>
 
-  <!-- Shared SVG Definitions (Baked Radial Glows Instead of Expensive CSS Drop-Shadows) -->
+  <!-- Shared SVG Definitions -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <linearGradient id="petalGradPrimary" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -257,7 +253,6 @@
         <stop offset="100%" stop-color="#194d5e" stop-opacity="0.88" />
       </linearGradient>
 
-      <!-- Baked Soft Shadow + Cyan Aura Under Each Blossom -->
       <radialGradient id="blossomDropAura" cx="50%" cy="52%" r="50%">
         <stop offset="0%" stop-color="#000000" stop-opacity="0.65" />
         <stop offset="68%" stop-color="#04131a" stop-opacity="0.32" />
@@ -270,7 +265,6 @@
         <stop offset="100%" stop-color="#79e5f9" stop-opacity="0" />
       </radialGradient>
 
-      <!-- 3D Sculpted Crest Gradients -->
       <radialGradient id="crestAmbientAura" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#79e5f9" stop-opacity="0.48" />
         <stop offset="58%" stop-color="#79e5f9" stop-opacity="0.16" />
@@ -290,7 +284,6 @@
         <stop offset="100%" stop-color="#79e5f9" />
       </radialGradient>
 
-      <!-- Contoured Botanical Petals -->
       <g id="contoured-petal">
         <path d="M 0,0 C -11,-9 -16,-25 -8,-35 C -4,-39 -1.5,-36 0,-32.5 C 1.5,-36 4,-39 8,-35 C 16,-25 11,-9 0,0 Z"
               fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
@@ -311,7 +304,6 @@
               fill="url(#petalGradBack)" stroke="#79e5f9" stroke-width="0.8" opacity="0.78" />
       </g>
 
-      <!-- Primary 5-Petal Blossom -->
       <g id="blossom-primary">
         <circle cx="0" cy="4" r="40" fill="url(#blossomDropAura)" />
         <circle cx="0" cy="0" r="26" fill="url(#coreGlow)" />
@@ -342,7 +334,6 @@
         <circle cx="0" cy="0" r="4.2" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
       </g>
 
-      <!-- Ice-Cyan Variant Blossom -->
       <g id="blossom-ice">
         <circle cx="0" cy="4" r="38" fill="url(#blossomDropAura)" />
         <circle cx="0" cy="0" r="24" fill="url(#coreGlow)" />
@@ -361,7 +352,6 @@
         <circle cx="0" cy="0" r="3.8" fill="#fedb9f" stroke="#f9f9f9" stroke-width="1" />
       </g>
 
-      <!-- Soft Shaded Background Silhouette Blossom -->
       <g id="blossom-shadow">
         <use href="#contoured-petal-back" transform="rotate(0)" />
         <use href="#contoured-petal-back" transform="rotate(72)" />
@@ -371,7 +361,6 @@
         <circle cx="0" cy="0" r="4" fill="#79e5f9" opacity="0.6" />
       </g>
 
-      <!-- Botanical Bud -->
       <g id="floral-bud">
         <path d="M 0,0 C -6,-5 -7,-15 0,-21 C 7,-15 6,-5 0,0 Z"
               fill="url(#petalGradPrimary)" stroke="#79e5f9" stroke-width="1" />
@@ -379,7 +368,6 @@
         <path d="M -5,1 C -2,-2 2,-2 5,1 L 0,5 Z" fill="#051319" stroke="#79e5f9" stroke-width="0.9" />
       </g>
 
-      <!-- Reusable 5-Lobed Sculpted Lantern Crest (Baked Shadow & Glow) -->
       <g id="sculpted-five-crest">
         <circle cx="150" cy="150" r="146" fill="url(#crestAmbientAura)" />
         <g fill="url(#crestOuterRim)" stroke="#f9f9f9" stroke-width="2.5">
@@ -432,24 +420,23 @@
   <div class="scene">
     <div class="aurora-mist"></div>
 
-    <!-- Sweeping Celestial Orbit Lines (Right Horizon) -->
-    <svg class="celestial-arcs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
-      <path d="M 1310,65 C 1135,195 1075,380 1125,585"
+    <!-- Sweeping Celestial Orbit Lines -->
+    <svg class="celestial-arcs" viewBox="0 0 1280 620" preserveAspectRatio="none">
+      <path d="M 1305,45 C 1135,165 1075,330 1125,525"
             fill="none" stroke="rgba(193, 252, 246, 0.42)" stroke-width="1.6" />
-      <path d="M 1330,115 C 1170,235 1110,405 1155,600"
+      <path d="M 1325,95 C 1170,205 1110,355 1155,540"
             fill="none" stroke="rgba(254, 219, 159, 0.32)" stroke-width="1.2" stroke-dasharray="8 10" />
-      <circle cx="1138" cy="285" r="3.5" fill="#fedb9f" opacity="0.8" />
-      <circle cx="1196" cy="182" r="2.5" fill="#c1fcf6" opacity="0.75" />
+      <circle cx="1138" cy="245" r="3.5" fill="#fedb9f" opacity="0.8" />
+      <circle cx="1196" cy="152" r="2.5" fill="#c1fcf6" opacity="0.75" />
     </svg>
 
-    <!-- Fast Pre-Cached Sprite Canvas for Stars & Midground Petals -->
-    <canvas id="skyCanvas"></canvas>
+    <canvas id="skyCanvas" width="1280" height="620"></canvas>
 
     <!-- Subtle Horizon Cloud Waves -->
-    <svg class="horizon-clouds" viewBox="0 0 1280 180" preserveAspectRatio="none">
-      <path d="M 0,118 Q 320,76 640,122 T 1280,96 L 1280,180 L 0,180 Z"
+    <svg class="horizon-clouds" viewBox="0 0 1280 160" preserveAspectRatio="none">
+      <path d="M 0,104 Q 320,68 640,108 T 1280,84 L 1280,160 L 0,160 Z"
             fill="rgba(121, 229, 249, 0.08)" />
-      <path d="M 0,144 Q 420,108 840,142 T 1280,126 L 1280,180 L 0,180 Z"
+      <path d="M 0,128 Q 420,96 840,126 T 1280,112 L 1280,160 L 0,160 Z"
             fill="rgba(193, 252, 246, 0.07)" />
     </svg>
 
@@ -535,32 +522,28 @@
       <use href="#blossom-ice" transform="translate(256, 372) scale(0.92) rotate(-16)" />
     </svg>
 
-    <!-- Foreground Soft-Bokeh Drifting Petals (Pre-Blurred Sprites) -->
-    <canvas id="fgCanvas"></canvas>
+    <canvas id="fgCanvas" width="1280" height="620"></canvas>
   </div>
 
   <script>
     (function () {
+      const W = 1280;
+      const H = 620;
+      const LOOP_SEC = 12.0;
+      const TWO_PI = Math.PI * 2;
+
       const skyCanvas = document.getElementById("skyCanvas");
       const fgCanvas = document.getElementById("fgCanvas");
-      const skyCtx = skyCanvas.getContext("2d", { alpha: true, desynchronized: true });
-      const fgCtx = fgCanvas.getContext("2d", { alpha: true, desynchronized: true });
+      const skyCtx = skyCanvas.getContext("2d", { alpha: true });
+      const fgCtx = fgCanvas.getContext("2d", { alpha: true });
 
-      let W = 1280;
-      let H = 720;
-
-      function resize() {
-        W = window.innerWidth || 1280;
-        H = window.innerHeight || 720;
-        skyCanvas.width = W;
-        skyCanvas.height = H;
-        fgCanvas.width = W;
-        fgCanvas.height = H;
+      // Deterministic PRNG so layout & seamless loop are reproducible
+      let seed = 20261129;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
       }
-      window.addEventListener("resize", resize);
-      resize();
 
-      // ================= PRE-RENDERED OFFSCREEN SPRITES (ZERO PER-FRAME BLUR COST) =================
       function createStarSprite(color, isSparkle) {
         const size = 32;
         const c = document.createElement("canvas");
@@ -578,8 +561,8 @@
         g.arc(cx, cx, cx * 0.85, 0, Math.PI * 2);
         g.fill();
 
+        g.fillStyle = "#ffffff";
         if (isSparkle) {
-          g.fillStyle = "#ffffff";
           g.beginPath();
           g.moveTo(cx, 2);
           g.lineTo(cx + 2, cx - 2);
@@ -592,7 +575,6 @@
           g.closePath();
           g.fill();
         } else {
-          g.fillStyle = "#ffffff";
           g.beginPath();
           g.arc(cx, cx, 3.2, 0, Math.PI * 2);
           g.fill();
@@ -642,143 +624,131 @@
         createStarSprite("#c1fcf6", true),
         createStarSprite("#fedb9f", true)
       ];
-
       const midPetalSprites = [
         createPetalSprite("#ffffff", "#c1fcf6", false),
         createPetalSprite("#f9f9f9", "#79e5f9", false),
         createPetalSprite("#c1fcf6", "#79e5f9", false)
       ];
-
       const fgPetalSprites = [
         createPetalSprite("#c1fcf6", "#79e5f9", true),
         createPetalSprite("#f9f9f9", "#c1fcf6", true)
       ];
 
-      // 1. Twinkling Stars
+      // 1. Periodic Twinkling Stars (integer cycles per 12s)
       const stars = Array.from({ length: 44 }, (_, i) => {
         const isSparkle = i % 9 === 0;
         return {
-          rx: Math.random(),
-          ry: Math.random() * 0.84,
-          size: isSparkle ? (14 + Math.random() * 10) : (7 + Math.random() * 8),
-          baseAlpha: 0.3 + Math.random() * 0.65,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.9 + Math.random() * 1.6,
+          x: rand() * W,
+          y: rand() * H * 0.84,
+          size: isSparkle ? (14 + rand() * 10) : (7 + rand() * 8),
+          baseAlpha: 0.3 + rand() * 0.65,
+          phase0: rand() * TWO_PI,
+          cycles: 2 + (i % 4), // 2, 3, 4, or 5 full twinkles per 12s
           sprite: isSparkle
             ? sparkleSprites[i % sparkleSprites.length]
             : starSprites[i % starSprites.length]
         };
       });
 
-      // 2. Midground Wind-Blown Petals
+      // 2. Mathematically Periodic Midground Petals (exact wrap in 12s)
+      const midMargin = 50;
+      const midWrapW = W + midMargin * 2;
+      const midWrapH = H + midMargin * 2;
       const midPetals = Array.from({ length: 16 }, (_, i) => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        scale: 0.6 + Math.random() * 0.55,
-        vx: 26 + Math.random() * 34,
-        vy: 16 + Math.random() * 26,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 1.4,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 1.2 + Math.random() * 1.1,
-        alpha: 0.55 + Math.random() * 0.38,
+        x0: rand() * midWrapW,
+        y0: rand() * midWrapH,
+        scale: 0.62 + rand() * 0.52,
+        rot0: rand() * TWO_PI,
+        rotCycles: i % 2 === 0 ? 1 : -1,
+        sway0: rand() * TWO_PI,
+        swayCycles: 2 + (i % 2),
+        alpha: 0.55 + rand() * 0.35,
         sprite: midPetalSprites[i % midPetalSprites.length]
       }));
 
-      // 3. Foreground Soft-Bokeh Petals
+      // 3. Mathematically Periodic Foreground Bokeh Petals (exact wrap in 12s)
+      const fgMargin = 80;
+      const fgWrapW = W + fgMargin * 2;
+      const fgWrapH = H + fgMargin * 2;
       const fgPetals = Array.from({ length: 6 }, (_, i) => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        scale: 0.75 + Math.random() * 0.55,
-        vx: 52 + Math.random() * 40,
-        vy: 26 + Math.random() * 28,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 1.1,
-        swayPhase: Math.random() * Math.PI * 2,
-        alpha: 0.24 + Math.random() * 0.2,
+        x0: rand() * fgWrapW,
+        y0: rand() * fgWrapH,
+        scale: 0.78 + rand() * 0.48,
+        rot0: rand() * TWO_PI,
+        rotCycles: i % 2 === 0 ? 1 : -1,
+        sway0: rand() * TWO_PI,
+        alpha: 0.24 + rand() * 0.18,
         sprite: fgPetalSprites[i % fgPetalSprites.length]
       }));
 
-      let lastTime = performance.now();
-
-      function animate(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
+      function renderSceneAtTime(tSec) {
+        const u = (((tSec % LOOP_SEC) + LOOP_SEC) % LOOP_SEC) / LOOP_SEC; // [0..1)
 
         skyCtx.clearRect(0, 0, W, H);
         fgCtx.clearRect(0, 0, W, H);
 
-        // Draw Stars via Hardware-Accelerated drawImage
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.phase += s.speed * dt;
-          const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+          const phase = s.phase0 + TWO_PI * s.cycles * u;
+          const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(phase));
           const half = s.size * 0.5;
           skyCtx.globalAlpha = s.baseAlpha * twinkle;
-          skyCtx.drawImage(s.sprite, s.rx * W - half, s.ry * H - half, s.size, s.size);
+          skyCtx.drawImage(s.sprite, s.x - half, s.y - half, s.size, s.size);
         }
 
-        // Draw Midground Petals via Hardware-Accelerated drawImage
         for (let i = 0; i < midPetals.length; i++) {
           const p = midPetals[i];
-          p.swayPhase += p.swaySpeed * dt;
-          p.x += (p.vx + Math.cos(p.swayPhase) * 18) * dt;
-          p.y += (p.vy + Math.sin(p.swayPhase) * 12) * dt;
-          p.rot += p.vRot * dt;
-
-          if (p.x > W + 40 || p.y > H + 40) {
-            if (Math.random() < 0.6) {
-              p.x = -35;
-              p.y = Math.random() * H * 0.75;
-            } else {
-              p.x = Math.random() * W * 0.75;
-              p.y = -35;
-            }
-          }
-
+          const sway = p.sway0 + TWO_PI * p.swayCycles * u;
+          const px = ((p.x0 + midWrapW * u + Math.sin(sway) * 22) % midWrapW) - midMargin;
+          const py = ((p.y0 + midWrapH * u + Math.cos(sway) * 14) % midWrapH) - midMargin;
+          const rot = p.rot0 + TWO_PI * p.rotCycles * u;
+          const flutter = 0.72 + 0.28 * Math.sin(sway);
           const sw = p.sprite.width * p.scale;
           const sh = p.sprite.height * p.scale;
-          const flutter = 0.72 + 0.28 * Math.sin(p.swayPhase);
 
           skyCtx.save();
           skyCtx.globalAlpha = p.alpha;
-          skyCtx.translate(p.x, p.y);
-          skyCtx.rotate(p.rot);
+          skyCtx.translate(px, py);
+          skyCtx.rotate(rot);
           skyCtx.scale(1, flutter);
           skyCtx.drawImage(p.sprite, -sw * 0.5, -sh * 0.5, sw, sh);
           skyCtx.restore();
         }
 
-        // Draw Foreground Bokeh Petals via Pre-Blurred Sprite drawImage
         for (let i = 0; i < fgPetals.length; i++) {
           const fp = fgPetals[i];
-          fp.swayPhase += 1.0 * dt;
-          fp.x += fp.vx * dt;
-          fp.y += (fp.vy + Math.sin(fp.swayPhase) * 16) * dt;
-          fp.rot += fp.vRot * dt;
-
-          if (fp.x > W + 80 || fp.y > H + 80) {
-            fp.x = -70;
-            fp.y = Math.random() * H * 0.7;
-          }
-
+          const sway = fp.sway0 + TWO_PI * 2 * u;
+          const px = ((fp.x0 + fgWrapW * u + Math.sin(sway) * 28) % fgWrapW) - fgMargin;
+          const py = ((fp.y0 + fgWrapH * u + Math.cos(sway) * 18) % fgWrapH) - fgMargin;
+          const rot = fp.rot0 + TWO_PI * fp.rotCycles * u;
+          const flutter = 0.68 + 0.32 * Math.cos(sway);
           const sw = fp.sprite.width * fp.scale;
           const sh = fp.sprite.height * fp.scale;
-          const flutter = 0.68 + 0.32 * Math.cos(fp.swayPhase);
 
           fgCtx.save();
           fgCtx.globalAlpha = fp.alpha;
-          fgCtx.translate(fp.x, fp.y);
-          fgCtx.rotate(fp.rot);
+          fgCtx.translate(px, py);
+          fgCtx.rotate(rot);
           fgCtx.scale(1, flutter);
           fgCtx.drawImage(fp.sprite, -sw * 0.5, -sh * 0.5, sw, sh);
           fgCtx.restore();
         }
-
-        requestAnimationFrame(animate);
       }
 
-      requestAnimationFrame(animate);
+      let externalControl = false;
+      window.__setRenderTime = function (tSec) {
+        externalControl = true;
+        renderSceneAtTime(tSec);
+      };
+
+      const start = performance.now();
+      function loop(now) {
+        if (!externalControl) {
+          renderSceneAtTime((now - start) / 1000);
+          requestAnimationFrame(loop);
+        }
+      }
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>

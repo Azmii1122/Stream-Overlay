@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — Stream Overlay Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>NAPIS DEL REY — Stream Overlay Portal (Video 60fps & HTML)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --white: #f9f9f9;
@@ -32,20 +32,20 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
     /* Header */
     header {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
 
     .badge {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #000;
@@ -67,14 +67,16 @@
 
     header p {
       color: var(--ice);
-      opacity: 0.85;
+      opacity: 0.9;
       font-size: 15px;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     /* Grid Kartu Overlay */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
       gap: 24px;
       margin-bottom: 36px;
     }
@@ -88,13 +90,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      gap: 10px;
     }
 
     .card-title {
@@ -111,13 +114,14 @@
       border: 1px solid rgba(254, 219, 159, 0.35);
       padding: 4px 10px;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
-    /* Kotak Preview Iframe */
+    /* Kotak Preview Video */
     .preview-box {
       position: relative;
       width: 100%;
-      height: 260px;
+      height: 240px;
       background-color: #05080a;
       background-image:
         linear-gradient(45deg, #0b1217 25%, transparent 25%),
@@ -129,31 +133,52 @@
       border: 1px solid rgba(193, 252, 246, 0.18);
       border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 10px;
     }
 
-    .preview-cam iframe {
-      width: 1280px;
-      height: 720px;
-      border: none;
-      transform: scale(0.32);
-      transform-origin: center center;
-      pointer-events: none;
+    .preview-box video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 6px;
     }
 
-    .preview-footer iframe {
-      width: 1080px;
-      height: 220px;
-      border: none;
-      transform: scale(0.42);
-      transform-origin: center center;
-      pointer-events: none;
+    /* Primary Download Video Button */
+    .download-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
     }
 
-    /* Bar URL & Tombol Copy */
+    .btn-download {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, #f7c36a 100%);
+      color: #000000;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 16px rgba(254, 219, 159, 0.3);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Secondary HTML URL Bar */
     .url-bar {
       display: flex;
       gap: 8px;
@@ -166,8 +191,9 @@
 
     .url-text {
       flex: 1;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ice);
+      opacity: 0.85;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -175,12 +201,12 @@
     }
 
     .btn-copy {
-      background: var(--cyan);
-      color: #000;
-      border: none;
-      padding: 8px 14px;
+      background: rgba(121, 229, 249, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(121, 229, 249, 0.45);
+      padding: 6px 12px;
       border-radius: 7px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
@@ -188,23 +214,27 @@
     }
 
     .btn-copy:hover {
-      background: var(--ice);
+      background: var(--cyan);
+      color: #000;
     }
 
     .btn-copy.copied {
       background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
     }
 
     .btn-open {
       background: transparent;
       color: var(--white);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 6px 11px;
       border-radius: 7px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       transition: 0.2s;
+      white-space: nowrap;
     }
 
     .btn-open:hover {
@@ -265,7 +295,7 @@
       font-size: 13px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -278,97 +308,105 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">TikTok Live Studio Package</div>
+      <div class="badge">60 FPS Seamless Loop Video + HTML Package</div>
       <h1>NAPIS DEL REY (@napzisme)</h1>
-      <p>Gunakan tautan di bawah ini sebagai <strong>Link / Browser Source</strong> transparan di TikTok Live Studio.</p>
+      <p>Unduh file <strong>Video 60fps (Super Ringan &amp; Anti-Lag)</strong> di bawah ini untuk dipasang langsung lewat menu <strong>Add Source → Video (Loop)</strong> di TikTok Live Studio.</p>
     </header>
 
     <div class="grid">
       <!-- Kartu 1: Camera Overlay -->
       <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">1. Camera Frame Overlay</div>
-            <div class="dim-pill">1280 × 720 px (16:9)</div>
-          </div>
-          <div class="preview-box preview-cam">
-            <iframe src="./camera.html" title="Camera Overlay Preview"></iframe>
-          </div>
+        <div class="card-header">
+          <div class="card-title">1. Camera Frame Overlay</div>
+          <div class="dim-pill">1280 × 620 px • 60fps Alpha</div>
+        </div>
+        <div class="preview-box">
+          <video src="./videos/camera-frame.webm" autoplay loop muted playsinline></video>
+        </div>
+        <div class="download-row">
+          <a href="./videos/camera-frame.webm" download="NAPIS-Camera-Frame-1280x620-60fps.webm" class="btn-download">
+            ⬇ Download Video Transparan (.webm • 1280×620)
+          </a>
         </div>
         <div class="url-bar">
           <span class="url-text" id="camUrl">./camera.html</span>
-          <a href="./camera.html" target="_blank" class="btn-open">Buka</a>
-          <button class="btn-copy" onclick="copyUrl('camUrl', this)">Salin Link</button>
+          <a href="./camera.html" target="_blank" class="btn-open">HTML</a>
+          <button class="btn-copy" onclick="copyUrl('camUrl', this)">Salin Link HTML</button>
         </div>
       </div>
 
       <!-- Kartu 2: Footer Overlay -->
       <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">2. Animated Footer Banner</div>
-            <div class="dim-pill">1080 × 220 px</div>
-          </div>
-          <div class="preview-box preview-footer">
-            <iframe src="./footer.html" title="Footer Overlay Preview"></iframe>
-          </div>
+        <div class="card-header">
+          <div class="card-title">2. Animated Footer Banner</div>
+          <div class="dim-pill">1280 × 300 px • 60fps Alpha</div>
         </div>
-          <div class="url-bar">
-            <span class="url-text" id="footerUrl">./footer.html</span>
-            <a href="./footer.html" target="_blank" class="btn-open">Buka</a>
-            <button class="btn-copy" onclick="copyUrl('footerUrl', this)">Salin Link</button>
-          </div>
+        <div class="preview-box">
+          <video src="./videos/footer-banner.webm" autoplay loop muted playsinline></video>
         </div>
+        <div class="download-row">
+          <a href="./videos/footer-banner.webm" download="NAPIS-Footer-Banner-1280x300-60fps.webm" class="btn-download">
+            ⬇ Download Video Transparan (.webm • 1280×300)
+          </a>
+        </div>
+        <div class="url-bar">
+          <span class="url-text" id="footerUrl">./footer.html</span>
+          <a href="./footer.html" target="_blank" class="btn-open">HTML</a>
+          <button class="btn-copy" onclick="copyUrl('footerUrl', this)">Salin Link HTML</button>
+        </div>
+      </div>
 
       <!-- Kartu 3: Camera Off Animated Scene -->
       <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">3. Camera Off Scene (Non-Text)</div>
-            <div class="dim-pill">1280 × 720 px (16:9)</div>
-          </div>
-          <div class="preview-box preview-cam">
-            <iframe src="./cam-off.html" title="Camera Off Scene Preview"></iframe>
-          </div>
+        <div class="card-header">
+          <div class="card-title">3. Camera Off Scene (Non-Text)</div>
+          <div class="dim-pill">1280 × 620 px • 60fps MP4</div>
+        </div>
+        <div class="preview-box">
+          <video src="./videos/cam-off.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="download-row">
+          <a href="./videos/cam-off.mp4" download="NAPIS-Camera-Off-1280x620-60fps.mp4" class="btn-download">
+            ⬇ Download Video Off-Cam (.mp4 • 1280×620)
+          </a>
         </div>
         <div class="url-bar">
           <span class="url-text" id="camOffUrl">./cam-off.html</span>
-          <a href="./cam-off.html" target="_blank" class="btn-open">Buka</a>
-          <button class="btn-copy" onclick="copyUrl('camOffUrl', this)">Salin Link</button>
+          <a href="./cam-off.html" target="_blank" class="btn-open">HTML</a>
+          <button class="btn-copy" onclick="copyUrl('camOffUrl', this)">Salin Link HTML</button>
         </div>
       </div>
     </div>
 
     <!-- Panduan Singkat untuk Streamer -->
     <div class="guide-card">
-      <h2>Cara Pemasangan di TikTok Live Studio</h2>
+      <h2>Cara Pemasangan Video 60fps di TikTok Live Studio (Super Ringan)</h2>
       <ul class="steps">
         <li>
           <span class="step-num">1</span>
-          <div>Buka <strong>TikTok Live Studio</strong> dalam mode kanvas vertikal (<code>1080 × 1920</code>), lalu klik <strong>Add Source → Link</strong>.</div>
+          <div>Klik tombol emas <strong>Download Video</strong> pada ketiga kartu di atas untuk menyimpan file <code>.webm</code> &amp; <code>.mp4</code> ke PC.</div>
         </li>
         <li>
           <span class="step-num">2</span>
-          <div>Tempel link <strong>Camera Frame Overlay</strong>, atur <strong>Width: <code>1280</code></strong>, <strong>Height: <code>720</code></strong> (rasio <code>16:9</code> — <strong>jangan</strong> pilih <em>Full Size</em> ke kanvas vertikal), dan <strong>FPS: <code>60</code></strong>. Taruh layer ini di atas layer webcam, lalu tarik lebarnya mentok kiri-kanan sampai pas menutupi kamera.</div>
+          <div>Di <strong>TikTok Live Studio</strong>, klik <strong>Add Source → Video</strong>, pilih <code>NAPIS-Camera-Frame-1280x620-60fps.webm</code>, aktifkan <strong>Loop (Putar Ulang)</strong>, lalu posisikan tepat di atas layer webcam.</div>
         </li>
         <li>
           <span class="step-num">3</span>
-          <div>Tambahkan <strong>Link</strong> kedua untuk <strong>Animated Footer Banner</strong>, atur <strong>Width: <code>1080</code></strong> dan <strong>Height: <code>220</code></strong>, lalu geser posisinya ke bawah area game (di atas kolom komentar).</div>
+          <div>Tambahkan <strong>Video</strong> kedua <code>NAPIS-Footer-Banner-1280x300-60fps.webm</code> (aktifkan <strong>Loop</strong>), lalu letakkan di bagian bawah area game.</div>
         </li>
         <li>
           <span class="step-num">4</span>
-          <div>Untuk kondisi webcam mati (<em>Off-Cam</em>), tambahkan <strong>Link</strong> <strong>Camera Off Scene</strong> dengan ukuran sama persis (<strong>Width: <code>1280</code></strong>, <strong>Height: <code>720</code></strong>) tepat di posisi webcam (di bawah layer <em>Camera Frame Overlay</em>).</div>
+          <div>Untuk pengganti saat <em>Off-Cam</em>, tambahkan <strong>Video</strong> <code>NAPIS-Camera-Off-1280x620-60fps.mp4</code> (aktifkan <strong>Loop</strong>) tepat di posisi bawah <em>Camera Frame</em>.</div>
         </li>
         <li>
           <span class="step-num">5</span>
-          <div>Tidak perlu mengaktifkan filter <em>Chroma Key</em> karena overlay sudah berlatar transparan murni.</div>
+          <div><strong>Tanpa Chroma Key:</strong> File <code>.webm</code> sudah memiliki <em>Alpha Channel</em> transparan murni dan memakan beban CPU/RAM jauh lebih ringan daripada Browser/HTML Source.</div>
         </li>
       </ul>
     </div>
   </div>
 
   <script>
-    // Otomatis menyusun URL penuh berdasarkan domain hosting (Vercel)
     const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '');
     document.getElementById('camUrl').textContent = baseUrl + '/camera.html';
     document.getElementById('footerUrl').textContent = baseUrl + '/footer.html';
