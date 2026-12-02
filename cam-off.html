@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — Camera Off Animated Scene (1280x620)</title>
+  <title>NAPIS DEL REY — Camera Off Animated Scene (1280x720)</title>
   <style>
     :root {
       --cyan: #79e5f9;
@@ -21,14 +21,14 @@
 
     html, body {
       width: 1280px;
-      height: 620px;
+      height: 720px;
       overflow: hidden;
       background: #040b10;
       position: relative;
       user-select: none;
     }
 
-    /* Main 1280x620 Scene Container */
+    /* Main 1280x720 Scene Container */
     .scene {
       position: relative;
       width: 100%;
@@ -102,7 +102,7 @@
       top: 0;
       left: 5.2%;
       width: 150px;
-      height: 150px;
+      height: 165px;
       z-index: 8;
       pointer-events: none;
     }
@@ -128,17 +128,17 @@
       background: radial-gradient(circle, #ffffff 35%, #fedb9f 62%, rgba(121, 229, 249, 0) 100%);
     }
 
-    .ps-1 { left: 8px;   height: 82px;  animation: gentleSway 4s ease-in-out infinite; }
-    .ps-2 { left: 64px;  height: 52px;  animation: gentleSway 3s ease-in-out infinite reverse; }
-    .ps-3 { left: 118px; height: 102px; animation: gentleSway 6s ease-in-out infinite; }
+    .ps-1 { left: 8px;   height: 92px;  animation: gentleSway 4s ease-in-out infinite; }
+    .ps-2 { left: 64px;  height: 58px;  animation: gentleSway 3s ease-in-out infinite reverse; }
+    .ps-3 { left: 118px; height: 116px; animation: gentleSway 6s ease-in-out infinite; }
 
     /* Sculpted 5-Lobed Glowing Crest Emblems (6s = exact divisor of 12s) */
     .hero-crest-right {
       position: absolute;
       right: 6.5%;
-      bottom: 8.5%;
-      width: 315px;
-      height: 315px;
+      bottom: 9.5%;
+      width: 358px;
+      height: 358px;
       z-index: 7;
       pointer-events: none;
       will-change: transform;
@@ -153,10 +153,10 @@
 
     .secondary-crest-left {
       position: absolute;
-      left: -1.8%;
-      bottom: -11%;
-      width: 235px;
-      height: 235px;
+      left: -2%;
+      bottom: -10%;
+      width: 269px;
+      height: 269px;
       z-index: 6;
       pointer-events: none;
       will-change: transform;
@@ -167,9 +167,9 @@
     /* Left Cascading Botanical Blossom Branch */
     .left-cascade-branch {
       position: absolute;
-      top: 3%;
+      top: 4%;
       left: -1.2%;
-      width: 255px;
+      width: 282px;
       height: auto;
       z-index: 10;
       pointer-events: none;
@@ -183,8 +183,8 @@
     .right-blossom-canopy {
       position: absolute;
       right: -1.5%;
-      bottom: -3%;
-      width: 635px;
+      bottom: -2.5%;
+      width: 691px;
       height: auto;
       z-index: 11;
       pointer-events: none;
@@ -421,16 +421,16 @@
     <div class="aurora-mist"></div>
 
     <!-- Sweeping Celestial Orbit Lines -->
-    <svg class="celestial-arcs" viewBox="0 0 1280 620" preserveAspectRatio="none">
-      <path d="M 1305,45 C 1135,165 1075,330 1125,525"
+    <svg class="celestial-arcs" viewBox="0 0 1280 720" preserveAspectRatio="none">
+      <path d="M 1310,65 C 1135,195 1075,380 1125,585"
             fill="none" stroke="rgba(193, 252, 246, 0.42)" stroke-width="1.6" />
-      <path d="M 1325,95 C 1170,205 1110,355 1155,540"
+      <path d="M 1330,115 C 1170,235 1110,405 1155,600"
             fill="none" stroke="rgba(254, 219, 159, 0.32)" stroke-width="1.2" stroke-dasharray="8 10" />
-      <circle cx="1138" cy="245" r="3.5" fill="#fedb9f" opacity="0.8" />
-      <circle cx="1196" cy="152" r="2.5" fill="#c1fcf6" opacity="0.75" />
+      <circle cx="1138" cy="285" r="3.5" fill="#fedb9f" opacity="0.8" />
+      <circle cx="1196" cy="182" r="2.5" fill="#c1fcf6" opacity="0.75" />
     </svg>
 
-    <canvas id="skyCanvas" width="1280" height="620"></canvas>
+    <canvas id="skyCanvas" width="1280" height="720"></canvas>
 
     <!-- Subtle Horizon Cloud Waves -->
     <svg class="horizon-clouds" viewBox="0 0 1280 160" preserveAspectRatio="none">
@@ -522,13 +522,13 @@
       <use href="#blossom-ice" transform="translate(256, 372) scale(0.92) rotate(-16)" />
     </svg>
 
-    <canvas id="fgCanvas" width="1280" height="620"></canvas>
+    <canvas id="fgCanvas" width="1280" height="720"></canvas>
   </div>
 
   <script>
     (function () {
       const W = 1280;
-      const H = 620;
+      const H = 720;
       const LOOP_SEC = 12.0;
       const TWO_PI = Math.PI * 2;
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAPIS DEL REY — Camera Frame Overlay (1280x620)</title>
+  <title>NAPIS DEL REY — Camera Frame Overlay (1280x720)</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -22,7 +22,7 @@
 
     html, body {
       width: 1280px;
-      height: 620px;
+      height: 720px;
       overflow: hidden;
       background: transparent !important;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -31,7 +31,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-Screen 1280x620 Camera Stage with Safe Outer Glow Clearance */
+    /* Full-Screen 1280x720 Camera Stage with Safe Outer Glow Clearance */
     .overlay-stage {
       position: absolute;
       inset: 14px 18px;
@@ -91,7 +91,7 @@
       top: 2px;
       right: 64px;
       width: 114px;
-      height: 118px;
+      height: 132px;
       z-index: 5;
       pointer-events: none;
     }
@@ -118,17 +118,17 @@
       box-shadow: 0 0 10px var(--cyan), 0 0 16px var(--gold);
     }
 
-    .s1 { left: 12px; height: 84px;  animation: sway 4s ease-in-out infinite; }
-    .s2 { left: 56px; height: 58px;  animation: sway 3s ease-in-out infinite reverse; }
-    .s3 { left: 94px; height: 98px;  animation: sway 6s ease-in-out infinite; }
+    .s1 { left: 12px; height: 96px;  animation: sway 4s ease-in-out infinite; }
+    .s2 { left: 56px; height: 68px;  animation: sway 3s ease-in-out infinite reverse; }
+    .s3 { left: 94px; height: 112px; animation: sway 6s ease-in-out infinite; }
 
     /* Top-Right Rotating Multi-Lobed Emblem Crest */
     .top-right-crest {
       position: absolute;
       top: -13px;
       right: -15px;
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       z-index: 14;
       filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
       animation: slowSpin 12s linear infinite;
@@ -294,8 +294,8 @@
     .floral-cluster {
       position: absolute;
       bottom: -2px;
-      width: 204px;
-      height: 188px;
+      width: 220px;
+      height: 202px;
       z-index: 15;
       pointer-events: none;
       filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(121, 229, 249, 0.28));
